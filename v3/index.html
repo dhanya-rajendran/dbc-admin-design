@@ -38,6 +38,12 @@ input,select,textarea,button{font:inherit}
 @keyframes aed1Float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(10deg)}}
 [data-aed1-blink]{animation:aed1Blink 1.2s steps(1) infinite}
 @keyframes aed1Blink{50%{opacity:0}}
+[data-hero-img]{animation:heroZoom 20s ease-in-out infinite alternate;transform-origin:70% 60%}
+@keyframes heroZoom{from{transform:scale(1.12) translateX(1.5%)}to{transform:scale(1) translateX(0)}}
+[data-hero-sweep]{animation:heroSweep 7s ease-in-out infinite}
+@keyframes heroSweep{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+@media (max-width:760px){[data-hero-img]{object-position:50% 70% !important}[data-hero-shade]{background:linear-gradient(180deg,rgba(10,10,24,.92) 0%,rgba(10,10,24,.82) 45%,rgba(10,10,24,.55) 70%,rgba(10,10,24,.92) 100%) !important}}
+@media (prefers-reduced-motion:reduce){[data-hero-img],[data-hero-sweep]{animation:none !important}}
 @media (max-width:760px){[data-strip-desc]{display:none !important}[data-strip]{padding:12px 14px !important;gap:10px !important}[data-strip] > span:first-child{width:36px !important;height:36px !important;border-radius:10px !important}[data-strip] > span:first-child > span{width:20px !important;height:20px !important}[data-strip] span[style*="font-size:16px"]{font-size:14px !important}}
 @media (max-width:760px){[data-qbook]{grid-template-columns:1fr 1fr !important}[data-qbook] label:first-child{grid-column:1 / -1}[data-qbook] button{grid-column:1 / -1}}
 @media (max-width:760px){
@@ -133,7 +139,12 @@ section p[style*="font-size:17px"],section p[style*="font-size:18px"],section p[
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section id="top" ref="{{ heroRef }}" style="position:relative;min-height:max(820px,100vh);display:flex;align-items:center;overflow:hidden;background:#0a0a18">
-  <div aria-hidden="true" style="position:absolute;right:-2vw;top:50%;transform:translateY(-62%);pointer-events:none;user-select:none"><span data-ghost="" style="display:block;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(180px,30vw,480px);line-height:.8;letter-spacing:-4px;color:transparent;-webkit-text-stroke:2px rgba(255,42,116,.28);white-space:nowrap">STRIKE</span></div>
+  <div aria-hidden="true" data-hero-bg="" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <picture><source media="(max-width:760px)" srcset="./assets/hero-tall.jpg"><img src="./assets/hero-wide.jpg" alt="" data-hero-img="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%"></picture>
+    <div data-hero-shade="" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,24,.96) 0%,rgba(10,10,24,.9) 30%,rgba(10,10,24,.45) 58%,rgba(10,10,24,.15) 100%),linear-gradient(0deg,rgba(10,10,24,.95) 0%,rgba(10,10,24,0) 40%)"></div>
+    <div data-hero-sweep="" style="position:absolute;inset:-20% -40%;background:linear-gradient(105deg,transparent 40%,rgba(255,42,116,.14) 48%,rgba(109,59,255,.12) 52%,transparent 60%);mix-blend-mode:screen"></div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;right:-2vw;top:50%;transform:translateY(-62%);pointer-events:none;user-select:none"><span data-ghost="" style="display:block;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(180px,30vw,480px);line-height:.8;letter-spacing:-4px;color:transparent;-webkit-text-stroke:2px rgba(255,42,116,.16);white-space:nowrap">STRIKE</span></div>
   <div data-spot="" style="position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,42,116,.3),rgba(109,59,255,.12) 40%,transparent 70%);mix-blend-mode:screen;opacity:0"></div>
   <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:150px 28px 240px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:48px;color:#fff;pointer-events:none">
     <div style="flex:1 1 560px;min-width:0">
