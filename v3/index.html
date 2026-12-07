@@ -38,6 +38,7 @@ input,select,textarea,button{font:inherit}
 @keyframes aed1Float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(10deg)}}
 [data-aed1-blink]{animation:aed1Blink 1.2s steps(1) infinite}
 @keyframes aed1Blink{50%{opacity:0}}
+@media (max-width:760px){[data-hero-strip]{display:none !important}[data-hero-inner]{padding:130px 20px 70px !important}#top{min-height:max(640px,92vh) !important}}
 [data-hero-img]{animation:heroZoom 20s ease-in-out infinite alternate;transform-origin:70% 60%}
 @keyframes heroZoom{from{transform:scale(1.12) translateX(1.5%)}to{transform:scale(1) translateX(0)}}
 [data-hero-sweep]{animation:heroSweep 7s ease-in-out infinite}
@@ -146,7 +147,7 @@ section p[style*="font-size:17px"],section p[style*="font-size:18px"],section p[
   </div>
   <div aria-hidden="true" style="position:absolute;right:-2vw;top:50%;transform:translateY(-62%);pointer-events:none;user-select:none"><span data-ghost="" style="display:block;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(180px,30vw,480px);line-height:.8;letter-spacing:-4px;color:transparent;-webkit-text-stroke:2px rgba(255,42,116,.16);white-space:nowrap">STRIKE</span></div>
   <div data-spot="" style="position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,42,116,.3),rgba(109,59,255,.12) 40%,transparent 70%);mix-blend-mode:screen;opacity:0"></div>
-  <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:150px 28px 240px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:48px;color:#fff;pointer-events:none">
+  <div data-hero-inner="" style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:150px 28px 240px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:48px;color:#fff;pointer-events:none">
     <div style="flex:1 1 560px;min-width:0">
       <h1 aria-label="Make your next strike unforgettable" style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(44px,6vw,92px);line-height:.86;letter-spacing:-.5px;max-width:12ch;text-transform:uppercase">
         <span aria-hidden="true" style="display:flex;flex-wrap:wrap;column-gap:.2em">
@@ -164,7 +165,7 @@ section p[style*="font-size:17px"],section p[style*="font-size:18px"],section p[
       </div>
     </div>
     </div>
-  <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;padding:0 20px">
+  <div data-hero-strip="" style="position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;padding:0 20px">
     <div style="width:100%;max-width:1320px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(16,16,42,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden">
       <sc-for list="{{ strip }}" as="q" hint-placeholder-count="6">
         <a data-strip="" href="#experiences" onClick="{{ q.go }}" style="display:flex;align-items:center;gap:14px;padding:18px 20px;color:#fff;border-right:1px solid rgba(255,255,255,.08);transition:background .25s" style-hover="background:rgba(255,42,116,.14);color:#fff">
