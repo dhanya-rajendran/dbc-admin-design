@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a18"></rect><text x="50" y="60" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="26" fill="#ff2a74">DBC</text></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+:root{--bg:#0a0a18;--bg2:#10102a;--card:#15153a;--card2:#1b1b47;--line:#2a2a5c;--ink:#ffffff;--mute:#a9a8cc;--pink:#ff2a74;--pinkSoft:rgba(255,42,116,.14);--violet:#6d3bff;--scrim:rgba(10,10,24,.72);--navbg:rgba(10,10,24,.6)}
+html[data-theme="light"]{--bg:#f6f4fc;--bg2:#ece8f8;--card:#ffffff;--card2:#f3f0fb;--line:#dcd6ee;--ink:#15132e;--mute:#5c5878;--pink:#e3135c;--pinkSoft:rgba(227,19,92,.09);--violet:#5b2ee0;--scrim:rgba(10,10,24,.62);--navbg:rgba(246,244,252,.72)}
+html,body{margin:0;background:var(--bg);color:var(--ink);transition:background .4s,color .4s}
+*{box-sizing:border-box}
+body{font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pink);text-decoration:none}a:hover{color:var(--ink)}
+input,select,textarea,button{font:inherit}
+@media (max-width:960px){[data-hide-sm]{display:none !important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);overflow-x:clip">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:14px 20px">
+  <nav style="width:100%;max-width:1320px;display:flex;align-items:center;gap:24px;padding:10px 12px 10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--navbg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)">
+    <a href="#top" style="display:flex;flex-direction:column;line-height:1;color:var(--ink)">
+      <span style="font-family:'Big Shoulders Display';font-weight:900;font-size:30px;letter-spacing:1px">DBC</span>
+      <span style="font-family:'Barlow Condensed';font-size:8px;letter-spacing:2.4px;color:var(--mute);font-weight:600">DUBAI BOWLING CENTRE</span>
+    </a>
+    <div data-hide-sm="" style="display:flex;gap:22px;margin-left:12px;font-family:'Barlow Condensed';font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase">
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Bowling</a>
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Arcade</a>
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Gaming</a>
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Parties</a>
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Corporate</a>
+      <a href="#experiences" style="color:var(--mute)" style-hover="color:var(--ink)">Food &amp; Drink</a>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <span data-hide-sm="" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)"><iconify-icon icon="solar:map-point-bold" style="color:var(--pink)"></iconify-icon>Al Quoz, Dubai</span>
+      <button onClick="{{ toggleTheme }}" aria-label="Toggle colour theme" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:19px;transition:transform .3s" style-hover="transform:rotate(-20deg)">
+        <iconify-icon icon="{{ themeIcon }}"></iconify-icon>
+      </button>
+      <button onClick="{{ goBook }}" style="height:42px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px -8px var(--pink);transition:transform .25s" style-hover="transform:translateY(-2px)">BOOK NOW<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+    </div>
+  </nav>
+</header>
+
+<section id="top" ref="{{ heroRef }}" style="position:relative;min-height:max(640px,92vh);display:flex;align-items:flex-end;overflow:hidden;background:#0a0a18">
+  <div data-hero-media="" style="position:absolute;inset:-4% 0 0 0">
+    <image-slot id="hero-bg" shape="rect" placeholder="Hero photo — friends bowling under neon"></image-slot>
+  </div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,24,.92) 0%,rgba(10,10,24,.55) 45%,rgba(10,10,24,.1) 100%),linear-gradient(0deg,rgba(10,10,24,.95) 0%,rgba(10,10,24,0) 45%)"></div>
+  <div data-spot="" style="position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,42,116,.28),rgba(109,59,255,.12) 40%,transparent 70%);mix-blend-mode:screen;opacity:0"></div>
+  <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:160px 28px 64px;pointer-events:none;color:#fff">
+    <p data-hero-fade="" style="margin:0 0 22px;display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:3px;font-size:14px;color:#ffd1e1"><span style="width:28px;height:2px;background:#ff2a74"></span>BOWLING · ARCADE · GAMING · PARTIES</p>
+    <h1 aria-label="Make your next strike unforgettable" style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(46px,7.6vw,116px);line-height:.92;letter-spacing:1px;max-width:12ch">
+      <span aria-hidden="true" style="display:flex;flex-wrap:wrap;column-gap:.22em">
+        <span style="display:inline-block;overflow:hidden;padding-bottom:.06em"><span data-w="" style="display:inline-block">MAKE</span></span>
+        <span style="display:inline-block;overflow:hidden;padding-bottom:.06em"><span data-w="" style="display:inline-block">YOUR</span></span>
+        <span style="display:inline-block;overflow:hidden;padding-bottom:.06em"><span data-w="" style="display:inline-block">NEXT</span></span>
+        <span style="display:inline-block;overflow:hidden;padding-bottom:.06em"><span data-w="" style="display:inline-block">STRIKE</span></span>
+        <span style="display:inline-block;overflow:hidden;padding-bottom:.06em"><span data-w="" style="display:inline-block;font-family:'Big Shoulders Display';font-weight:900;color:#ff2a74;text-shadow:0 0 40px rgba(255,42,116,.55)">UNFORGETTABLE</span></span>
+      </span>
+    </h1>
+    <p data-hero-fade="" style="margin:26px 0 0;max-width:480px;font-size:19px;line-height:1.5;color:#dcdbf0;text-wrap:pretty">Bowling, arcade, gaming, parties, food and unforgettable experiences — all under one roof in Dubai.</p>
+    <div data-hero-fade="" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto">
+      <button onClick="{{ goBook }}" style="height:56px;padding:0 30px;border-radius:999px;border:0;background:#ff2a74;color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:17px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 14px 40px -10px #ff2a74;transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-3px);box-shadow:0 20px 50px -10px #ff2a74">BOOK A LANE<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+      <a href="#experiences" style="height:56px;padding:0 30px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:17px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(8px);transition:background .25s" style-hover="background:rgba(255,255,255,.12);color:#fff">EXPLORE DBC</a>
+    </div>
+  </div>
+</section>
+
+<div role="region" aria-label="Current offers" style="background:var(--pink);color:#fff;overflow:hidden;padding:13px 0">
+  <div data-marquee="" style="display:flex;width:max-content;white-space:nowrap">
+    <sc-for list="{{ offers }}" as="o" hint-placeholder-count="10">
+      <span style="display:flex;align-items:center;gap:12px;padding-right:48px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:17px;text-transform:uppercase">
+        <span style="display:flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#fff;color:#c4104f;font-size:12px;letter-spacing:1.4px"><iconify-icon icon="{{ o.icon }}" style="font-size:14px"></iconify-icon>{{ o.tag }}</span>
+        <span>{{ o.text }}</span>
+        <iconify-icon icon="solar:star-bold" style="font-size:12px;opacity:.7"></iconify-icon>
+      </span>
+    </sc-for>
+  </div>
+</div>
+
+<section id="experiences" style="max-width:1320px;margin:0 auto;padding:110px 28px 60px">
+  <div data-reveal="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <div>
+      <p style="margin:0 0 14px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:3px;font-size:14px;color:var(--pink)">CHOOSE YOUR EXPERIENCE</p>
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(38px,5vw,72px);line-height:.95">SOMETHING FOR EVERYONE</h2>
+    </div>
+    <p style="margin:0;max-width:360px;color:var(--mute);font-size:17px;line-height:1.55;text-wrap:pretty">Six ways to play, one venue. Pick a lane, a party or a pixel battle — we handle the rest.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+    <sc-for list="{{ experiences }}" as="e" hint-placeholder-count="6">
+      <article data-card="" style="position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s" style-hover="transform:translateY(-8px);border-color:var(--pink);box-shadow:0 30px 60px -30px var(--pink)">
+        <div style="position:relative;aspect-ratio:16/10">
+          <image-slot id="{{ e.slot }}" shape="rect" placeholder="{{ e.ph }}"></image-slot>
+          <span style="position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(10,10,24,.7);backdrop-filter:blur(8px);color:#ff2a74;font-size:22px;pointer-events:none"><iconify-icon icon="{{ e.icon }}"></iconify-icon></span>
+          <span style="position:absolute;top:14px;right:16px;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;color:rgba(255,255,255,.85);pointer-events:none">{{ e.num }}</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1">
+          <h3 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:26px;letter-spacing:.6px;text-transform:uppercase">{{ e.title }}</h3>
+          <p style="margin:0;color:var(--mute);font-size:16px;line-height:1.5">{{ e.desc }}</p>
+          <button onClick="{{ e.onBook }}" style="margin-top:auto;align-self:flex-start;padding:10px 0 2px;border:0;background:none;color:var(--pink);font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--pink)">{{ e.cta }}<iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></button>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section id="book" style="max-width:1320px;margin:0 auto;padding:80px 28px 110px">
+  <div data-reveal="" style="text-align:center;margin-bottom:44px">
+    <p style="margin:0 0 14px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:3px;font-size:14px;color:var(--pink)">BOOK IN UNDER TWO MINUTES</p>
+    <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(38px,5vw,72px);line-height:.95">BOOK YOUR EXPERIENCE</h2>
+  </div>
+
+  <div data-reveal="" style="position:relative;margin:0 auto 36px;max-width:1080px">
+    <div style="position:absolute;left:20px;right:20px;top:19px;height:2px;background:var(--line)"></div>
+    <div style="position:absolute;left:20px;top:19px;height:2px;background:var(--pink);box-shadow:0 0 12px var(--pink);transition:width .6s cubic-bezier(.2,.8,.2,1);width:{{ progress }}"></div>
+    <div style="position:relative;display:flex;justify-content:space-between">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+        <button onClick="{{ s.go }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:{{ s.cursor }};color:var(--ink);min-width:40px">
+          <span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:17px;transition:all .4s;background:{{ s.bg }};color:{{ s.fg }};border:2px solid {{ s.bd }};box-shadow:{{ s.glow }}">{{ s.mark }}</span>
+          <span data-hide-sm="" style="font-family:'Barlow Condensed';font-weight:600;font-size:13px;letter-spacing:1.4px;color:{{ s.lc }}">{{ s.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div ref="{{ panelRef }}" style="flex:999 1 560px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,38px)">
+      <p style="margin:0 0 6px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:2.4px;font-size:13px;color:var(--pink)">STEP {{ stepNum }} OF 7 · {{ stepKicker }}</p>
+      <h3 style="margin:0 0 26px;font-family:'Barlow Condensed';font-weight:700;font-size:clamp(28px,3vw,38px);letter-spacing:.5px;text-transform:uppercase">{{ stepTitle }}</h3>
+
+      <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
+          <sc-for list="{{ bookExps }}" as="b" hint-placeholder-count="4">
+            <button onClick="{{ b.pick }}" style="text-align:left;padding:22px;border-radius:18px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:all .3s;background:{{ b.bg }};border:2px solid {{ b.bd }}">
+              <span style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--pinkSoft);color:var(--pink)"><iconify-icon icon="{{ b.icon }}"></iconify-icon></span>
+              <span style="font-family:'Barlow Condensed';font-weight:700;font-size:21px;letter-spacing:.4px">{{ b.title }}</span>
+              <span style="font-size:14px;color:var(--mute);line-height:1.4">{{ b.desc }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:26px">
+          <div style="flex:1 1 300px;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <button onClick="{{ prevMonth }}" aria-label="Previous month" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center"><iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon></button>
+              <span style="font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:1px">{{ monthLabel }}</span>
+              <button onClick="{{ nextMonth }}" aria-label="Next month" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center"><iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+              <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
+                <span style="font-size:12px;font-weight:600;color:var(--mute);padding:6px 0">{{ w }}</span>
+              </sc-for>
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+                <button onClick="{{ d.pick }}" disabled="{{ d.disabled }}" style="aspect-ratio:1;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;background:{{ d.bg }};color:{{ d.fg }};border:1px solid {{ d.bd }};opacity:{{ d.op }}">{{ d.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1 1 220px">
+            <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:1.6px;font-size:14px;color:var(--mute)">AVAILABLE TIMES</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px">
+              <sc-for list="{{ times }}" as="t" hint-placeholder-count="8">
+                <button onClick="{{ t.pick }}" style="height:48px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;transition:all .2s;background:{{ t.bg }};color:{{ t.fg }};border:1px solid {{ t.bd }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+          <sc-for list="{{ packages }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.pick }}" style="position:relative;text-align:left;padding:24px 22px;border-radius:18px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:14px;transition:all .3s;background:{{ p.bg }};border:2px solid {{ p.bd }}">
+              <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-11px;right:16px;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:12px;letter-spacing:1.2px">POPULAR</span></sc-if>
+              <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:1px">{{ p.name }}</span>
+              <span style="display:flex;align-items:baseline;gap:6px"><span style="font-size:14px;color:var(--mute);font-weight:600">AED</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:46px;line-height:1;color:var(--pink)">{{ p.price }}</span></span>
+              <span style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute)">
+                <sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:check-circle-bold" style="color:var(--pink);font-size:16px"></iconify-icon>{{ f }}</span></sc-for>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <sc-for list="{{ extras }}" as="x" hint-placeholder-count="6">
+            <button onClick="{{ x.toggle }}" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;cursor:pointer;color:var(--ink);text-align:left;transition:all .25s;background:{{ x.bg }};border:2px solid {{ x.bd }}">
+              <span style="width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none;transition:all .2s;background:{{ x.cb }};border:2px solid {{ x.cbd }};color:#fff;font-size:15px"><iconify-icon icon="{{ x.check }}"></iconify-icon></span>
+              <iconify-icon icon="{{ x.icon }}" style="font-size:22px;color:var(--pink)"></iconify-icon>
+              <span style="flex:1;font-weight:600;font-size:16px">{{ x.name }}</span>
+              <span style="font-weight:700;font-size:15px;color:var(--mute)">AED {{ x.price }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">Full name *
+            <input name="name" value="{{ f.name }}" onChange="{{ onField }}" placeholder="John Doe" style="height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">Mobile number *
+            <input name="phone" value="{{ f.phone }}" onChange="{{ onField }}" placeholder="+971 50 123 4567" style="height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">Email address *
+            <input name="email" type="email" value="{{ f.email }}" onChange="{{ onField }}" placeholder="john@example.com" style="height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">Number of guests *
+            <select name="guests" value="{{ f.guests }}" onChange="{{ onField }}" style="height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none">
+              <option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="8">8 guests</option><option value="10">10 guests</option>
+            </select>
+          </label>
+          <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">Special requests (optional)
+            <textarea name="notes" value="{{ f.notes }}" onChange="{{ onField }}" rows="3" placeholder="Bumpers for the kids, a birthday shout-out…" style="padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none;resize:vertical" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"></textarea>
+          </label>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:1.6px;font-size:14px;color:var(--mute)">PAYMENT METHOD</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">
+          <sc-for list="{{ payMethods }}" as="pm" hint-placeholder-count="3">
+            <button onClick="{{ pm.pick }}" style="display:flex;align-items:center;gap:12px;height:64px;padding:0 18px;border-radius:14px;cursor:pointer;color:var(--ink);font-weight:600;font-size:16px;transition:all .25s;background:{{ pm.bg }};border:2px solid {{ pm.bd }}"><iconify-icon icon="{{ pm.icon }}" style="font-size:24px;color:var(--pink)"></iconify-icon>{{ pm.label }}</button>
+          </sc-for>
+        </div>
+        <p style="margin:20px 0 0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)"><iconify-icon icon="solar:shield-check-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Payments are encrypted. Free changes up to 24 hours before your slot.</p>
+      </sc-if>
+
+      <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:10px 0 6px">
+          <span data-check="" style="width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#1fc46b;color:#fff;font-size:52px;box-shadow:0 0 0 12px rgba(31,196,107,.15),0 20px 50px -14px #1fc46b"><iconify-icon icon="solar:check-read-linear"></iconify-icon></span>
+          <p style="margin:8px 0 0;font-size:17px;color:var(--mute);max-width:420px">Thanks {{ firstName }} — your lane is locked in. A confirmation has been sent to your email and mobile.</p>
+          <p style="margin:0;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:15px">BOOKING NO. <span style="color:var(--pink)">{{ bookingRef }}</span></p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px">
+            <button style="height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--violet);color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:calendar-add-bold"></iconify-icon>Add to calendar</button>
+            <button style="height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:map-arrow-right-bold"></iconify-icon>Get directions</button>
+            <button style="height:48px;padding:0 20px;border-radius:999px;border:0;background:#1fa855;color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="mdi:whatsapp"></iconify-icon>WhatsApp DBC</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)">
+        <button onClick="{{ back }}" style="height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;visibility:{{ backVis }}"><iconify-icon icon="solar:arrow-left-linear"></iconify-icon>{{ backLabel }}</button>
+        <button onClick="{{ next }}" style="height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .25s;box-shadow:0 12px 30px -10px var(--pink);opacity:{{ nextOp }};pointer-events:{{ nextPe }}" style-hover="transform:translateX(3px)">{{ nextLabel }}<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+      </div>
+    </div>
+
+    <aside style="flex:1 1 300px;position:sticky;top:100px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;overflow:hidden">
+      <div style="position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--pinkSoft),transparent 70%);pointer-events:none"></div>
+      <p style="margin:0 0 18px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:15px">BOOKING SUMMARY</p>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+        <sc-for list="{{ summary }}" as="r" hint-placeholder-count="6">
+          <div style="display:flex;justify-content:space-between;gap:16px"><span style="color:var(--mute)">{{ r.k }}</span><span style="font-weight:600;text-align:right">{{ r.v }}</span></div>
+        </sc-for>
+      </div>
+      <div style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);display:flex;align-items:baseline;justify-content:space-between">
+        <span style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px">TOTAL</span>
+        <span style="display:flex;align-items:baseline;gap:6px"><span style="font-weight:600;color:var(--mute);font-size:14px">AED</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:44px;line-height:1;color:var(--pink)">{{ total }}</span></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section style="padding:0 20px 20px">
+  <div data-reveal="" style="position:relative;max-width:1320px;margin:0 auto;border-radius:32px;overflow:hidden;min-height:380px;display:flex;align-items:center;background:#0a0a18">
+    <div style="position:absolute;inset:0"><image-slot id="cta-bg" shape="rect" placeholder="Wide shot — neon lanes"></image-slot></div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,42,116,.9),rgba(109,59,255,.75) 60%,rgba(10,10,24,.3))"></div>
+    <div style="position:relative;padding:56px clamp(28px,5vw,72px);color:#fff;pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;width:100%">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(40px,5.4vw,84px);line-height:.92;max-width:11ch">LANES ARE FILLING UP TONIGHT</h2>
+      <button onClick="{{ goBook }}" style="pointer-events:auto;height:60px;padding:0 34px;border-radius:999px;border:0;background:#fff;color:#15132e;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:18px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .25s" style-hover="transform:scale(1.05)">GRAB A LANE<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+    </div>
+  </div>
+</section>
+
+<footer style="max-width:1320px;margin:0 auto;padding:56px 28px 40px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+  <div>
+    <span style="display:block;font-family:'Big Shoulders Display';font-weight:900;font-size:72px;line-height:.9">DBC</span>
+    <span style="font-family:'Barlow Condensed';font-weight:600;letter-spacing:3px;font-size:13px;color:var(--mute)">DUBAI BOWLING CENTRE · AL QUOZ, DUBAI</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:22px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:1px;font-size:15px">
+    <a href="#experiences" style="color:var(--mute)">Experiences</a><a href="#book" style="color:var(--mute)">Book</a><a href="#top" style="color:var(--mute)">Offers</a><a href="#top" style="color:var(--mute)">Gallery</a><a href="#top" style="color:var(--mute)">Contact</a>
+  </div>
+  <p style="margin:0;width:100%;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)">© 2026 Dubai Bowling Centre</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = {
+    theme: this.props.theme ?? 'dark',
+    step: 1, exp: null, date: null, time: null, pkg: null, extras: [], pay: 'card',
+    view: { y: 2026, m: 11 },
+    f: { name: '', phone: '', email: '', guests: '4', notes: '' },
+    ref: 'DBC' + Math.floor(100000 + Math.random() * 899999)
+  };
+  heroRef = React.createRef();
+  panelRef = React.createRef();
+
+  componentDidMount() {
+    document.documentElement.setAttribute('data-theme', this.state.theme);
+    this.initMotion();
+  }
+  componentDidUpdate(pp, ps) {
+    if (pp.theme !== this.props.theme && this.props.theme) this.setTheme(this.props.theme);
+    if (ps.step !== this.state.step && window.gsap && this.motionOn()) {
+      gsap.fromTo(this.panelRef.current, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .55, ease: 'power3.out' });
+      if (this.state.step === 7) gsap.fromTo('[data-check]', { scale: 0, rotate: -40 }, { scale: 1, rotate: 0, duration: .8, ease: 'back.out(2)', delay: .1 });
+    }
+  }
+  componentWillUnmount() {
+    this.ctx && this.ctx.revert();
+    this.lenis && this.lenis.destroy();
+    this.raf && window.gsap && gsap.ticker.remove(this.raf);
+    this.onMove && window.removeEventListener('pointermove', this.onMove);
+  }
+  motionOn() {
+    return this.props.motion !== false && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    this.setState({ theme: t });
+  }
+  initMotion() {
+    const wait = () => new Promise(r => { const t = () => (window.gsap && window.ScrollTrigger) ? r() : setTimeout(t, 60); t(); });
+    wait().then(() => {
+      if (!this.motionOn()) return;
+      gsap.registerPlugin(ScrollTrigger);
+      if (window.Lenis) {
+        this.lenis = new Lenis({ lerp: .1 });
+        this.lenis.on('scroll', ScrollTrigger.update);
+        this.raf = t => this.lenis.raf(t * 1000);
+        gsap.ticker.add(this.raf);
+        gsap.ticker.lagSmoothing(0);
+      }
+      this.ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        tl.from('[data-w]', { yPercent: 115, duration: 1.1, stagger: .09 })
+          .from('[data-hero-fade]', { y: 26, opacity: 0, duration: .9, stagger: .1 }, '-=.7')
+          .from('header nav', { y: -30, opacity: 0, duration: .8 }, 0.1);
+        gsap.to('[data-hero-media]', { yPercent: 12, scale: 1.06, ease: 'none', scrollTrigger: { trigger: this.heroRef.current, start: 'top top', end: 'bottom top', scrub: true } });
+        const mq = document.querySelector('[data-marquee]');
+        if (mq) { const tw = gsap.to(mq, { xPercent: -50, duration: 60, ease: 'none', repeat: -1 }); mq.parentNode.addEventListener('mouseenter', () => tw.timeScale(0.15)); mq.parentNode.addEventListener('mouseleave', () => tw.timeScale(1)); }
+        gsap.utils.toArray('[data-reveal]').forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+        gsap.from('[data-card]', { y: 70, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: '#experiences', start: 'top 70%' } });
+      });
+      const spot = document.querySelector('[data-spot]');
+      const hero = this.heroRef.current;
+      if (spot && hero && window.matchMedia('(pointer:fine)').matches) {
+        const xs = gsap.quickTo(spot, 'x', { duration: .6, ease: 'power3' }), ys = gsap.quickTo(spot, 'y', { duration: .6, ease: 'power3' });
+        this.onMove = e => {
+          const r = hero.getBoundingClientRect(), inside = e.clientY < r.bottom && e.clientY > r.top;
+          xs(e.clientX - r.left); ys(e.clientY - r.top);
+          gsap.to(spot, { opacity: inside ? 1 : 0, duration: .4 });
+        };
+        window.addEventListener('pointermove', this.onMove);
+      }
+      setTimeout(() => ScrollTrigger.refresh(), 600);
+    });
+  }
+  go(n) { this.setState({ step: n }); }
+  canNext() {
+    const s = this.state;
+    return ({ 1: !!s.exp, 2: !!s.date && !!s.time, 3: !!s.pkg, 4: true, 5: s.f.name && s.f.phone && s.f.email, 6: !!s.pay, 7: true })[s.step];
+  }
+  renderVals() {
+    const s = this.state, P = 'var(--pink)', on = (c) => c ? 'var(--pinkSoft)' : 'var(--card2)', bd = (c) => c ? P : 'var(--line)';
+    const labels = ['EXPERIENCE', 'DATE & TIME', 'PACKAGE', 'EXTRAS', 'DETAILS', 'PAYMENT', 'CONFIRMED'];
+    const titles = ['Book your DBC experience', 'When are you visiting?', 'Choose your package', 'Make it extra special', 'Tell us about yourself', 'Complete your booking', 'Booking confirmed!'];
+    const exps = [
+      { id: 'Bowling', icon: 'solar:bowling-bold', desc: 'Book your bowling lane.' },
+      { id: 'Birthday Party', icon: 'solar:cake-bold', desc: 'Plan a birthday celebration.' },
+      { id: 'Corporate Event', icon: 'solar:case-round-bold', desc: 'Create a team experience.' },
+      { id: 'Arcade / Gaming', icon: 'solar:gamepad-bold', desc: 'Book your gaming experience.' }
+    ];
+    const pk = [
+      { name: 'STRIKE', price: 150, feats: ['1.5 hours bowling', 'Shoe rental', '2–6 players'], popular: true },
+      { name: 'SPARE', price: 200, feats: ['2 hours bowling', 'Shoe rental', '2–6 players'] },
+      { name: 'TURKEY', price: 250, feats: ['2.5 hours bowling', 'Shoe rental', '4–10 players'] }
+    ];
+    const ex = [
+      { name: 'Food & snacks', price: 50, icon: 'solar:donut-bitten-bold' },
+      { name: 'Drinks package', price: 40, icon: 'solar:cup-hot-bold' },
+      { name: 'Birthday cake', price: 60, icon: 'solar:cake-bold' },
+      { name: 'Decorations', price: 75, icon: 'solar:confetti-bold' },
+      { name: 'Shoe upgrade', price: 20, icon: 'solar:sneaker-bold' },
+      { name: 'Party upgrade', price: 100, icon: 'solar:stars-bold' }
+    ];
+    const { y, m } = s.view, first = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    const today = new Date(2026, 11, 4);
+    const days = [];
+    for (let i = 0; i < first; i++) days.push({ label: '', disabled: true, bg: 'transparent', fg: 'var(--mute)', bd: 'transparent', op: 0, pick: () => {} });
+    for (let d = 1; d <= dim; d++) {
+      const dt = new Date(y, m, d), past = dt < today, sel = s.date && s.date.getTime() === dt.getTime();
+      days.push({ label: d, disabled: past, op: past ? .3 : 1, bg: sel ? P : 'transparent', fg: sel ? '#fff' : 'var(--ink)', bd: sel ? P : 'transparent', pick: () => this.setState({ date: dt }) });
+    }
+    const pkgObj = pk.find(p => p.name === s.pkg);
+    const exSum = ex.filter(e => s.extras.includes(e.name)).reduce((a, e) => a + e.price, 0);
+    const total = (pkgObj ? pkgObj.price : 0) + exSum;
+    const fmtD = s.date ? s.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+    const idx = s.step - 1;
+    return {
+      heroRef: this.heroRef, panelRef: this.panelRef,
+      themeIcon: s.theme === 'dark' ? 'solar:sun-2-bold' : 'solar:moon-bold',
+      toggleTheme: () => this.setTheme(s.theme === 'dark' ? 'light' : 'dark'),
+      goBook: () => { const el = document.getElementById('book'); this.lenis ? this.lenis.scrollTo(el, { offset: -90 }) : window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' }); },
+      offers: Array.from({ length: 4 }).flatMap(() => [
+        { tag: 'Tuesday', icon: 'solar:bolt-bold', text: 'Lane night — 2 games for the price of 1' },
+        { tag: 'Kids', icon: 'solar:smile-circle-bold', text: 'Kids bowl free before 4 PM on weekdays' },
+        { tag: 'Arcade', icon: 'solar:gamepad-bold', text: 'Load AED 200, get AED 50 bonus credit' },
+        { tag: 'Parties', icon: 'solar:gift-bold', text: 'Birthday packages from AED 150' },
+        { tag: 'Groups', icon: 'solar:users-group-rounded-bold', text: 'Free shoe rental for 10+ guests' }
+      ]),
+      experiences: [
+        { num: '01', title: 'Bowling', desc: 'Challenge your friends and family on neon-lit lanes.', icon: 'solar:bowling-bold', cta: 'BOOK A LANE', ex: 'Bowling', slot: 'exp-bowling', ph: 'Pins & ball close-up' },
+        { num: '02', title: 'Arcade', desc: 'Games, rides and tickets to burn.', icon: 'solar:gamepad-charge-bold', cta: 'EXPLORE ARCADE', ex: 'Arcade / Gaming', slot: 'exp-arcade', ph: 'Arcade floor' },
+        { num: '03', title: 'Birthday Parties', desc: 'Make their special day unforgettable.', icon: 'solar:gift-bold', cta: 'PLAN A PARTY', ex: 'Birthday Party', slot: 'exp-party', ph: 'Party table & balloons' },
+        { num: '04', title: 'Gaming Zone', desc: 'Level up — consoles, VR and PC battle stations.', icon: 'solar:gamepad-bold', cta: 'EXPLORE GAMING', ex: 'Arcade / Gaming', slot: 'exp-gaming', ph: 'Gaming stations' },
+        { num: '05', title: 'Corporate Events', desc: 'Team building that people actually enjoy.', icon: 'solar:case-round-bold', cta: 'PLAN YOUR EVENT', ex: 'Corporate Event', slot: 'exp-corp', ph: 'Team on the lanes' },
+        { num: '06', title: 'Food & Drink', desc: 'Great food to complete your experience.', icon: 'solar:donut-bitten-bold', cta: 'EXPLORE DINING', ex: 'Bowling', slot: 'exp-food', ph: 'Burgers & shakes' }
+      ].map(e => ({ ...e, onBook: () => { this.setState({ exp: e.ex, step: 1 }); const el = document.getElementById('book'); this.lenis ? this.lenis.scrollTo(el, { offset: -90 }) : window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' }); } })),
+      progress: `calc((100% - 40px) * ${idx / 6})`,
+      steps: labels.map((l, i) => {
+        const n = i + 1, done = n < s.step, cur = n === s.step;
+        return { label: l, mark: done ? '✓' : n, bg: cur || done ? P : 'var(--card)', fg: cur || done ? '#fff' : 'var(--mute)', bd: cur || done ? P : 'var(--line)', glow: cur ? '0 0 0 6px var(--pinkSoft),0 0 20px var(--pink)' : 'none', lc: cur ? 'var(--ink)' : 'var(--mute)', cursor: done ? 'pointer' : 'default', go: () => done && s.step < 7 && this.go(n) };
+      }),
+      stepNum: s.step, stepKicker: labels[idx], stepTitle: titles[idx],
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7,
+      bookExps: exps.map(e => ({ title: e.id, icon: e.icon, desc: e.desc, bg: on(s.exp === e.id), bd: bd(s.exp === e.id), pick: () => this.setState({ exp: e.id }) })),
+      monthLabel: new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+      prevMonth: () => this.setState({ view: m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 } }),
+      nextMonth: () => this.setState({ view: m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 } }),
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days,
+      times: ['5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:30 PM', '9:30 PM'].map(t => ({ label: t, bg: s.time === t ? P : 'var(--card2)', fg: s.time === t ? '#fff' : 'var(--ink)', bd: s.time === t ? P : 'var(--line)', pick: () => this.setState({ time: t }) })),
+      packages: pk.map(p => ({ ...p, popular: !!p.popular, bg: on(s.pkg === p.name), bd: bd(s.pkg === p.name), pick: () => this.setState({ pkg: p.name }) })),
+      extras: ex.map(e => { const c = s.extras.includes(e.name); return { ...e, bg: on(c), bd: bd(c), cb: c ? P : 'transparent', cbd: c ? P : 'var(--line)', check: c ? 'solar:check-read-linear' : '', toggle: () => this.setState({ extras: c ? s.extras.filter(x => x !== e.name) : [...s.extras, e.name] }) }; }),
+      f: s.f,
+      onField: (e) => { const { name, value } = e.target; this.setState({ f: { ...this.state.f, [name]: value } }); },
+      payMethods: [['card', 'Card', 'solar:card-bold'], ['apple', 'Apple Pay', 'mdi:apple'], ['venue', 'Pay at venue', 'solar:wallet-money-bold']].map(([k, l, i]) => ({ label: l, icon: i, bg: on(s.pay === k), bd: bd(s.pay === k), pick: () => this.setState({ pay: k }) })),
+      firstName: (s.f.name || 'friend').split(' ')[0], bookingRef: s.ref,
+      back: () => s.step === 7 ? this.setState({ step: 1, exp: null, date: null, time: null, pkg: null, extras: [] }) : this.go(Math.max(1, s.step - 1)),
+      backVis: s.step === 1 ? 'hidden' : 'visible', backLabel: s.step === 7 ? 'NEW BOOKING' : 'BACK',
+      next: () => this.canNext() && s.step < 7 && this.go(s.step + 1),
+      nextLabel: s.step === 6 ? `PAY & CONFIRM · AED ${total}` : s.step === 7 ? 'DONE' : 'CONTINUE',
+      nextOp: this.canNext() && s.step < 7 ? 1 : .4, nextPe: this.canNext() && s.step < 7 ? 'auto' : 'none',
+      summary: [
+        { k: 'Experience', v: s.exp || '—' }, { k: 'Date', v: fmtD }, { k: 'Time', v: s.time || '—' },
+        { k: 'Package', v: s.pkg ? `${s.pkg} · AED ${pkgObj.price}` : '—' },
+        { k: 'Extras', v: s.extras.length ? s.extras.join(', ') : '—' }, { k: 'Guests', v: s.f.guests }
+      ],
+      total
+    };
+  }
+}
+</script>
+</body>
+</html>

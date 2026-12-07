@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a18"></rect><text x="50" y="60" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="26" fill="#ff2a74">DBC</text></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+:root{--bg:#0a0a18;--bg2:#10102a;--card:#15153a;--card2:#1b1b47;--line:#2a2a5c;--ink:#ffffff;--mute:#a9a8cc;--pink:#ff2a74;--pinkSoft:rgba(255,42,116,.14);--violet:#6d3bff;--scrim:rgba(10,10,24,.72);--navbg:rgba(10,10,24,.6)}
+html[data-theme="light"]{--bg:#f6f4fc;--bg2:#ece8f8;--card:#ffffff;--card2:#f3f0fb;--line:#dcd6ee;--ink:#15132e;--mute:#5c5878;--pink:#e3135c;--pinkSoft:rgba(227,19,92,.09);--violet:#5b2ee0;--scrim:rgba(10,10,24,.62);--navbg:rgba(246,244,252,.72)}
+html,body{margin:0;background:var(--bg);color:var(--ink);transition:background .4s,color .4s}
+*{box-sizing:border-box}
+body{font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pink);text-decoration:none}a:hover{color:var(--ink)}
+input,select,textarea,button{font:inherit}
+@media (max-width:960px){[data-hide-sm]{display:none !important}}
+@media (min-width:961px){[data-show-sm]{display:none !important}}
+@media (max-width:1240px){[data-hide-md]{display:none !important}}
+@media (min-width:1241px){[data-show-md]{display:none !important}}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+[data-track-wrap]::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);overflow-x:clip">
+
+<sc-if value="{{ notBooking }}" hint-placeholder-val="{{ true }}">
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:14px 20px">
+  <nav style="width:100%;max-width:1320px;display:flex;align-items:center;gap:24px;padding:10px 12px 10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--navbg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)">
+    <a href="#top" aria-label="Dubai Bowling Center home" style="display:flex"><img src="./assets/dbc-logo.png" alt="DBC — Dubai Bowling Center" style="display:block;height:44px;width:auto;border-radius:10px"></a>
+    <div data-hide-md="" style="display:flex;gap:18px;margin-left:6px;font-family:'Barlow Condensed';font-weight:600;font-size:14px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="10"><a href="{{ l.href }}" onClick="{{ l.go }}" style="color:var(--mute);transition:color .2s" style-hover="color:var(--ink)">{{ l.label }}</a></sc-for>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <span data-hide-md="" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap"><iconify-icon icon="solar:map-point-bold" style="color:var(--pink)"></iconify-icon>Al Quoz, Dubai</span>
+      <button onClick="{{ toggleTheme }}" aria-label="Toggle colour theme" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:19px;transition:transform .3s" style-hover="transform:rotate(-20deg)">
+        <iconify-icon icon="{{ themeIcon }}"></iconify-icon>
+      </button>
+      <button onClick="{{ goBook }}" style="height:42px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px -8px var(--pink);transition:transform .25s" style-hover="transform:translateY(-2px)">BOOK NOW<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+      <button data-show-md="" onClick="{{ openMenu }}" aria-label="Open menu" aria-expanded="{{ menuOpen }}" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:22px"><iconify-icon icon="solar:hamburger-menu-linear"></iconify-icon></button>
+    </div>
+  </nav>
+</header>
+</sc-if>
+<sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)">
+  <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px">
+    <button onClick="{{ goHome }}" aria-label="Dubai Bowling Center home" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="./assets/dbc-logo.png" alt="DBC — Dubai Bowling Center" style="display:block;height:40px;width:auto;border-radius:8px"></button>
+    <span data-hide-sm="" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)"><iconify-icon icon="solar:lock-keyhole-minimalistic-bold" style="color:var(--pink)"></iconify-icon>Secure booking</span>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <button onClick="{{ toggleTheme }}" aria-label="Toggle colour theme" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:19px"><iconify-icon icon="{{ themeIcon }}"></iconify-icon></button>
+      <button onClick="{{ goHome }}" style="height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:close-circle-linear"></iconify-icon>Exit booking</button>
+    </div>
+  </div>
+</header>
+</sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:22px 28px 36px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <img src="./assets/dbc-logo.png" alt="DBC — Dubai Bowling Center" style="display:block;height:44px;width:auto;border-radius:10px">
+      <button onClick="{{ closeMenu }}" aria-label="Close menu" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:22px"><iconify-icon icon="solar:close-circle-linear"></iconify-icon></button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+        <a href="{{ l.href }}" onClick="{{ l.go }}" style="font-family:'Big Shoulders Display';font-weight:900;font-size:30px;line-height:1.15;color:var(--ink);text-transform:uppercase">{{ l.label }}</a>
+      </sc-for>
+    </div>
+    <button onClick="{{ goBook }}" style="margin-top:auto;height:58px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:18px;cursor:pointer">BOOK NOW</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<section id="top" ref="{{ heroRef }}" style="position:relative;min-height:max(820px,100vh);display:flex;align-items:center;overflow:hidden;background:#0a0a18">
+  <div aria-hidden="true" style="position:absolute;right:-2vw;top:50%;transform:translateY(-62%);pointer-events:none;user-select:none"><span data-ghost="" style="display:block;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(180px,30vw,480px);line-height:.8;letter-spacing:-4px;color:transparent;-webkit-text-stroke:2px rgba(255,42,116,.28);white-space:nowrap">STRIKE</span></div>
+  <div data-spot="" style="position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,42,116,.3),rgba(109,59,255,.12) 40%,transparent 70%);mix-blend-mode:screen;opacity:0"></div>
+  <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:150px 28px 240px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:48px;color:#fff;pointer-events:none">
+    <div style="flex:1 1 560px;min-width:0">
+      <h1 aria-label="Make your next strike unforgettable" style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(44px,6vw,92px);line-height:.86;letter-spacing:-.5px;max-width:12ch;text-transform:uppercase">
+        <span aria-hidden="true" style="display:flex;flex-wrap:wrap;column-gap:.2em">
+          <span style="display:inline-block;overflow:hidden;padding-bottom:.04em"><span data-w="" style="display:inline-block">Make</span></span>
+          <span style="display:inline-block;overflow:hidden;padding-bottom:.04em"><span data-w="" style="display:inline-block">your</span></span>
+          <span style="display:inline-block;overflow:hidden;padding-bottom:.04em"><span data-w="" style="display:inline-block">next</span></span>
+          <span style="display:inline-block;overflow:hidden;padding-bottom:.04em"><span data-w="" style="display:inline-block">strike</span></span>
+          <span style="display:inline-block;overflow:hidden;padding-bottom:.04em"><span data-w="" style="display:inline-block;color:#ff2a74;text-shadow:0 0 44px rgba(255,42,116,.6)">unforgettable</span></span>
+        </span>
+      </h1>
+      <p data-hero-fade="" style="margin:28px 0 0;max-width:470px;font-size:17px;line-height:1.55;color:#dcdbf0;text-wrap:pretty">Bowling, arcade, gaming, parties, food and unforgettable experiences — all under one roof in Dubai.</p>
+      <div data-hero-fade="" style="margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto">
+        <button onClick="{{ goBook }}" style="height:56px;padding:0 30px;border-radius:999px;border:0;background:#ff2a74;color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:17px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 14px 40px -10px #ff2a74;transition:transform .25s" style-hover="transform:translateY(-3px)">BOOK NOW<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+        <a href="#experiences" style="height:56px;padding:0 30px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:17px;display:flex;align-items:center;gap:10px;transition:background .25s" style-hover="background:rgba(255,255,255,.12);color:#fff">EXPLORE DBC</a>
+      </div>
+    </div>
+    </div>
+  <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;padding:0 20px">
+    <div style="width:100%;max-width:1320px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(16,16,42,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden">
+      <sc-for list="{{ strip }}" as="q" hint-placeholder-count="6">
+        <a data-strip="" href="#experiences" onClick="{{ q.go }}" style="display:flex;align-items:center;gap:14px;padding:18px 20px;color:#fff;border-right:1px solid rgba(255,255,255,.08);transition:background .25s" style-hover="background:rgba(255,42,116,.14);color:#fff">
+          <span style="flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,42,116,.16);color:#ff2a74;font-size:22px"><iconify-icon icon="{{ q.icon }}"></iconify-icon></span>
+          <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:.8px;text-transform:uppercase">{{ q.title }}</span><span style="font-size:13px;line-height:1.35;color:#c9c8e4">{{ q.desc }}</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<div role="region" aria-label="Current offers" style="background:var(--pink);color:#fff;overflow:hidden;padding:13px 0">
+  <div data-marquee="" style="display:flex;width:max-content;white-space:nowrap">
+    <sc-for list="{{ offers }}" as="o" hint-placeholder-count="10">
+      <span style="display:flex;align-items:center;gap:12px;padding-right:48px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:17px;text-transform:uppercase">
+        <span style="display:flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#fff;color:#c4104f;font-size:12px;letter-spacing:1.4px"><iconify-icon icon="{{ o.icon }}" style="font-size:14px"></iconify-icon>{{ o.tag }}</span>
+        <span>{{ o.text }}</span>
+        <iconify-icon icon="solar:star-bold" style="font-size:12px;opacity:.7"></iconify-icon>
+      </span>
+    </sc-for>
+  </div>
+</div>
+
+<section id="experiences" style="position:relative;padding:96px 0 80px;overflow:hidden">
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 0% 0%,rgba(255,42,116,.16),transparent 70%),radial-gradient(50% 50% at 100% 100%,rgba(109,59,255,.12),transparent 70%)"></div>
+  <div data-reveal="" style="position:relative;max-width:1320px;margin:0 auto 40px;padding:0 28px;text-align:center">
+    <p style="margin:0 0 14px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:4px;font-size:14px;color:var(--mute)"><span style="width:40px;height:2px;background:var(--pink);box-shadow:0 0 8px var(--pink)"></span>CHOOSE YOUR EXPERIENCE<span style="width:40px;height:2px;background:#6d3bff;box-shadow:0 0 8px #6d3bff"></span></p>
+    <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">Something for <span style="color:var(--pink);text-shadow:0 0 28px rgba(255,42,116,.5)">everyone</span></h2>
+  </div>
+  <div style="position:relative">
+    <button data-hide-sm="" onClick="{{ prevExp }}" aria-label="Previous experience" style="position:absolute;left:max(12px,calc((100vw - 1320px) / 2));top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,24,.75);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;transition:border-color .2s,box-shadow .2s" style-hover="border-color:#6d3bff;box-shadow:0 0 18px rgba(109,59,255,.6)"><iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon></button>
+    <button data-hide-sm="" onClick="{{ nextExp }}" aria-label="Next experience" style="position:absolute;right:max(12px,calc((100vw - 1320px) / 2));top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,24,.75);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;transition:border-color .2s,box-shadow .2s" style-hover="border-color:#6d3bff;box-shadow:0 0 18px rgba(109,59,255,.6)"><iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></button>
+    <div data-track-wrap="" ref="{{ trackRef }}" onScroll="{{ onTrackScroll }}" style="overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px max(72px,calc((100vw - 1180px) / 2))">
+      <div style="display:flex;gap:22px;width:max-content">
+        <sc-for list="{{ experiences }}" as="e" hint-placeholder-count="6">
+          <div data-card="" style="flex:none;scroll-snap-align:center"><article style="position:relative;width:min(66vw,250px);height:360px;border-radius:20px;overflow:hidden;transform:skewX(-9deg);background:#10102a;border:2px solid {{ e.neon }};box-shadow:0 0 22px {{ e.glow }},inset 0 0 22px {{ e.glow }};transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s" style-hover="transform:skewX(-9deg) translateY(-10px);box-shadow:0 0 44px {{ e.glow }},inset 0 0 26px {{ e.glow }}">
+            <div style="position:absolute;inset:0 -40px;transform:skewX(9deg)">
+              <div style="position:absolute;inset:0"><image-slot id="{{ e.slot }}" shape="rect" src="{{ e.img }}" placeholder="{{ e.ph }}"></image-slot></div>
+              <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,10,24,.95) 0%,rgba(10,10,24,.6) 38%,rgba(10,10,24,0) 65%)"></div>
+              <div style="position:absolute;left:56px;right:80px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;color:#fff;pointer-events:none">
+                <div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1">
+                  <h3 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:28px;line-height:.92;text-transform:uppercase">{{ e.title }}</h3>
+                  <p style="margin:0;color:#d6d5ec;font-size:14px;line-height:1.4">{{ e.desc }}</p>
+                </div>
+                <button onClick="{{ e.onBook }}" aria-label="Explore {{ e.title }}" style="pointer-events:auto;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(10,10,24,.6);border:2px solid {{ e.neon }};color:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px;box-shadow:0 0 14px {{ e.glow }};transition:background .2s" style-hover="background:{{ e.neon }}"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+              </div>
+            </div>
+          </article></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:10px;margin-top:8px">
+    <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+      <button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center"><span style="display:block;height:8px;border-radius:999px;transition:all .3s;width:{{ d.w }};background:{{ d.bg }};box-shadow:{{ d.sh }}"></span></button>
+    </sc-for>
+  </div>
+</section>
+
+
+<section style="max-width:1320px;margin:0 auto;padding:30px 28px 100px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">This week's offers</h2>
+      <p style="margin:0;color:var(--mute);font-size:17px;max-width:440px">Deals that make a good night out even better.</p>
+    </div>
+    <button onClick="{{ goOffers }}" style="height:52px;padding:0 26px;border-radius:999px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.3px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .2s;border:1px solid var(--line);background:var(--card);color:var(--ink)" style-hover="transform:translateY(-2px)">See all offers<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px">
+    <sc-for list="{{ homeOffers }}" as="o" hint-placeholder-count="4">
+      <article style="position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s" style-hover="transform:translateY(-6px);border-color:var(--pink)">
+        <div style="padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px;flex:1">
+          <span style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--pinkSoft);color:var(--pink);font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:1px"><iconify-icon icon="{{ o.icon }}"></iconify-icon>{{ o.tag }}</span>
+          <h3 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-size:32px;line-height:1;text-transform:uppercase">{{ o.title }}</h3>
+          <p style="margin:0;color:var(--mute);font-size:15px;line-height:1.5">{{ o.text }}</p>
+        </div>
+        <div style="position:relative;border-top:2px dashed var(--line)">
+          <span style="position:absolute;left:-13px;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)"></span>
+          <span style="position:absolute;right:-13px;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)"></span>
+        </div>
+        <div style="padding:16px 24px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px"><iconify-icon icon="solar:calendar-linear"></iconify-icon>{{ o.when }}</span>
+          <button onClick="{{ o.book }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:14px;cursor:pointer">Book</button>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 110px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">Inside DBC</h2>
+      <p style="margin:0;color:var(--mute);font-size:17px;max-width:440px">Lanes, lights, arcade floor and the food that keeps you going.</p>
+    </div>
+    <button onClick="{{ goGallery }}" style="height:52px;padding:0 26px;border-radius:999px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.3px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .2s;border:1px solid var(--line);background:var(--card);color:var(--ink)" style-hover="transform:translateY(-2px)">View gallery<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(120px,17vw,230px);gap:14px">
+    <div style="grid-column:span 2;grid-row:span 2;border-radius:22px;overflow:hidden;border:1px solid var(--line)"><image-slot id="home-gal-1" shape="rect" src="https://dubai-bowling-center.vercel.app/images/experiences/bowling-placeholder.jpg" placeholder="Lanes at night"></image-slot></div>
+    <div style="border-radius:22px;overflow:hidden;border:1px solid var(--line)"><image-slot id="home-gal-2" shape="rect" src="https://dubai-bowling-center.vercel.app/images/experiences/arcade-placeholder.jpg" placeholder="Arcade"></image-slot></div>
+    <div style="border-radius:22px;overflow:hidden;border:1px solid var(--line)"><image-slot id="home-gal-3" shape="rect" src="https://dubai-bowling-center.vercel.app/images/experiences/food-and-drink-placeholder.jpg" placeholder="Food"></image-slot></div>
+    <div style="grid-column:span 2;border-radius:22px;overflow:hidden;border:1px solid var(--line)"><image-slot id="home-gal-4" shape="rect" src="https://dubai-bowling-center.vercel.app/images/experiences/birthday-parties-placeholder.jpg" placeholder="Party"></image-slot></div>
+  </div>
+</section>
+
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 110px;display:flex;flex-wrap:wrap;gap:48px">
+  <div style="flex:1 1 320px">
+    <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">Frequently asked questions</h2>
+    <p style="margin:18px 0 0;color:var(--mute);font-size:15px">Answers are draft copy awaiting confirmation from DBC.</p>
+  </div>
+  <div style="flex:2 1 560px;display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{ homeFaqs }}" as="hq" hint-placeholder-count="5">
+      <div style="border-radius:20px;background:var(--card);border:1px solid {{ hq.bd }};transition:border-color .3s">
+        <button onClick="{{ hq.toggle }}" aria-expanded="{{ hq.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;border:0;background:none;color:var(--ink);font-weight:700;font-size:18px;text-align:left;cursor:pointer">{{ hq.q }}<iconify-icon icon="solar:add-circle-linear" style="flex:none;font-size:26px;color:var(--pink);transition:transform .3s;transform:rotate({{ hq.rot }})"></iconify-icon></button>
+        <sc-if value="{{ hq.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 24px 24px;color:var(--mute);font-size:16px;line-height:1.6">{{ hq.a }}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="padding:0 20px 40px">
+  <div style="position:relative;max-width:1320px;margin:0 auto;border-radius:36px;overflow:hidden;min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;background:#0a0a18">
+    <div style="position:absolute;inset:0;opacity:.55"><image-slot id="v2-cta-bg" shape="rect" src="https://dubai-bowling-center.vercel.app/images/gallery/bowling-1.jpg" placeholder="Photo"></image-slot></div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 50% 50%,rgba(10,10,24,.3),rgba(10,10,24,.92))"></div>
+    <div style="position:relative;padding:60px 24px;display:flex;flex-direction:column;align-items:center;gap:22px;color:#fff;pointer-events:none">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(52px,9vw,140px);line-height:.88;text-transform:uppercase">Ready to bowl?</h2>
+      <p style="margin:0;font-size:18px;color:#dcdbf0;max-width:460px">Pick your date, choose a package and get your lane booked in minutes.</p>
+      <button onClick="{{ goBook }}" style="pointer-events:auto;height:60px;padding:0 30px;border-radius:999px;border:0;background:#ff2a74;color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.4px;font-size:18px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 14px 40px -10px #ff2a74;transition:transform .25s" style-hover="transform:translateY(-3px)">BOOK A LANE<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+    </div>
+  </div>
+</section>
+
+</sc-if>
+<sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+<section id="book" style="max-width:1240px;margin:0 auto;padding:110px 24px 90px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px">
+    <div>
+      <h1 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4vw,52px);line-height:.95;text-transform:uppercase">Book your visit</h1>
+      <p style="margin:10px 0 0;color:var(--mute);font-size:16px">Follow a few simple steps and you're ready to play.</p>
+    </div>
+    <p style="margin:0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)"><iconify-icon icon="solar:shield-check-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Secure checkout · Free changes up to 24h before</p>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-bottom:20px">
+    <div data-hide-sm="" style="display:flex;align-items:center">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+        <div style="display:flex;align-items:center;flex:{{ s.flex }}">
+          <button onClick="{{ s.go }}" aria-current="{{ s.current }}" style="display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:{{ s.cursor }};color:var(--ink);white-space:nowrap">
+            <span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;transition:all .35s;background:{{ s.bg }};color:{{ s.fg }};border:2px solid {{ s.bd }}">{{ s.mark }}</span>
+            <span style="font-size:14px;font-weight:600;color:{{ s.lc }}">{{ s.label }}</span>
+          </button>
+          <span style="flex:1;height:2px;margin:0 12px;border-radius:2px;background:{{ s.line }};display:{{ s.lineDisp }};transition:background .4s"></span>
+        </div>
+      </sc-for>
+    </div>
+    <div data-show-sm="" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:700">{{ stepLabel }}</span><span style="color:var(--mute)">Step {{ stepNum }} of 7</span></div>
+      <div style="height:6px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;border-radius:6px;background:var(--pink);transition:width .5s;width:{{ progressPct }}"></div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div ref="{{ panelRef }}" style="flex:999 1 560px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden">
+      <div style="padding:26px clamp(20px,3vw,32px) 0">
+        <h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:28px;letter-spacing:.2px">{{ stepTitle }}</h2>
+        <p style="margin:6px 0 24px;color:var(--mute);font-size:15px">{{ stepSub }}</p>
+      </div>
+      <div style="padding:0 clamp(20px,3vw,32px) 28px">
+
+      <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+        <div role="radiogroup" aria-label="Experience" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px">
+          <sc-for list="{{ bookExps }}" as="b" hint-placeholder-count="4">
+            <button role="radio" aria-checked="{{ b.on }}" onClick="{{ b.pick }}" style="text-align:left;padding:18px;border-radius:16px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:14px;transition:all .25s;background:{{ b.bg }};border:2px solid {{ b.bd }}">
+              <span style="flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--pinkSoft);color:var(--pink)"><iconify-icon icon="{{ b.icon }}"></iconify-icon></span>
+              <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-weight:700;font-size:17px">{{ b.title }}</span><span style="font-size:14px;color:var(--mute)">{{ b.desc }}</span></span>
+              <span style="flex:none;width:22px;height:22px;border-radius:50%;border:2px solid {{ b.rb }};display:grid;place-items:center;transition:border-color .2s"><span style="width:10px;height:10px;border-radius:50%;background:var(--pink);transform:scale({{ b.rs }});transition:transform .2s"></span></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:24px">
+          <div style="flex:1 1 300px;border:1px solid var(--line);border-radius:16px;padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <button onClick="{{ prevMonth }}" aria-label="Previous month" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:grid;place-items:center"><iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon></button>
+              <span style="font-weight:700;font-size:16px">{{ monthLabel }}</span>
+              <button onClick="{{ nextMonth }}" aria-label="Next month" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:grid;place-items:center"><iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+              <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7"><span style="font-size:12px;font-weight:600;color:var(--mute);padding:6px 0">{{ w }}</span></sc-for>
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+                <button onClick="{{ d.pick }}" disabled="{{ d.disabled }}" style="aspect-ratio:1;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;background:{{ d.bg }};color:{{ d.fg }};border:1px solid {{ d.bd }};opacity:{{ d.op }}">{{ d.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1 1 220px">
+            <p style="margin:0 0 4px;font-weight:700;font-size:15px">Available times</p>
+            <p style="margin:0 0 14px;font-size:14px;color:var(--mute)">{{ dateText }}</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px">
+              <sc-for list="{{ times }}" as="t" hint-placeholder-count="8">
+                <button onClick="{{ t.pick }}" style="height:46px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;transition:all .2s;background:{{ t.bg }};color:{{ t.fg }};border:1px solid {{ t.bd }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div role="radiogroup" aria-label="Package" style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ packages }}" as="p" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="text-align:left;padding:18px 20px;border-radius:16px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:16px;flex-wrap:wrap;transition:all .25s;background:{{ p.bg }};border:2px solid {{ p.bd }}">
+              <span style="flex:none;width:22px;height:22px;border-radius:50%;border:2px solid {{ p.rb }};display:grid;place-items:center;transition:border-color .2s"><span style="width:10px;height:10px;border-radius:50%;background:var(--pink);transform:scale({{ p.rs }});transition:transform .2s"></span></span>
+              <span style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px">{{ p.label }}<sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}"><span style="padding:3px 10px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700">Popular</span></sc-if></span>
+                <span style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)"><sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:6px"><iconify-icon icon="solar:check-circle-linear" style="color:var(--pink)"></iconify-icon>{{ f }}</span></sc-for></span>
+              </span>
+              <span style="font-weight:800;font-size:20px">AED {{ p.price }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--line);border-radius:16px;overflow:hidden">
+          <sc-for list="{{ extras }}" as="x" hint-placeholder-count="6">
+            <button role="checkbox" aria-checked="{{ x.on }}" onClick="{{ x.toggle }}" style="width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;color:var(--ink);text-align:left;border:0;border-bottom:1px solid var(--line);transition:background .2s;background:{{ x.bg }}">
+              <span style="flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;transition:all .2s;background:{{ x.cb }};border:2px solid {{ x.cbd }};color:#fff;font-size:14px"><iconify-icon icon="{{ x.check }}"></iconify-icon></span>
+              <iconify-icon icon="{{ x.icon }}" style="font-size:22px;color:var(--pink)"></iconify-icon>
+              <span style="flex:1;font-weight:600;font-size:16px">{{ x.name }}</span>
+              <span style="font-weight:700;font-size:15px">+ AED {{ x.price }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin:14px 0 0;font-size:14px;color:var(--mute)">Extras are optional — skip this step if you don't need any.</p>
+      </sc-if>
+
+      <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px">
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Full name<input name="name" autocomplete="name" value="{{ f.name }}" onChange="{{ onField }}" aria-invalid="{{ err.name }}" placeholder="John Doe" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%;border-color:{{ bdr.name }}" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"><sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--pink)"><iconify-icon icon="solar:danger-circle-bold"></iconify-icon>Enter your full name</span></sc-if></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Mobile number<input name="phone" type="tel" autocomplete="tel" value="{{ f.phone }}" onChange="{{ onField }}" aria-invalid="{{ err.phone }}" placeholder="+971 50 123 4567" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%;border-color:{{ bdr.phone }}" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"><sc-if value="{{ err.phone }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--pink)"><iconify-icon icon="solar:danger-circle-bold"></iconify-icon>Enter a valid mobile number</span></sc-if></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Email address<input name="email" type="email" autocomplete="email" value="{{ f.email }}" onChange="{{ onField }}" aria-invalid="{{ err.email }}" placeholder="john@example.com" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%;border-color:{{ bdr.email }}" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"><sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--pink)"><iconify-icon icon="solar:danger-circle-bold"></iconify-icon>Enter a valid email, e.g. name@example.com</span></sc-if></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Number of guests<select name="guests" value="{{ f.guests }}" onChange="{{ onField }}" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%"><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="8">8 guests</option><option value="10">10+ guests</option></select></label>
+          <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Special requests <span style="font-weight:400;color:var(--mute)">(optional)</span><textarea name="notes" value="{{ f.notes }}" onChange="{{ onField }}" rows="3" placeholder="Bumpers for the kids, a birthday shout-out…" style="padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;outline:none;resize:vertical" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"></textarea></label>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;color:var(--mute)">We'll send your confirmation to this email and mobile number.</p>
+      </sc-if>
+
+      <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+        <div role="radiogroup" aria-label="Payment method" style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ payMethods }}" as="pm" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{ pm.on }}" onClick="{{ pm.pick }}" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;cursor:pointer;color:var(--ink);text-align:left;transition:all .25s;background:{{ pm.bg }};border:2px solid {{ pm.bd }}">
+              <span style="flex:none;width:22px;height:22px;border-radius:50%;border:2px solid {{ pm.rb }};display:grid;place-items:center;transition:border-color .2s"><span style="width:10px;height:10px;border-radius:50%;background:var(--pink);transform:scale({{ pm.rs }});transition:transform .2s"></span></span>
+              <iconify-icon icon="{{ pm.icon }}" style="font-size:24px;color:var(--pink)"></iconify-icon>
+              <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:16px">{{ pm.label }}</span><span style="font-size:13px;color:var(--mute)">{{ pm.sub }}</span></span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ payIsCard }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+            <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Card number<input name="cardNo" inputmode="numeric" autocomplete="cc-number" value="{{ f.cardNo }}" onChange="{{ onField }}" placeholder="1234 5678 9012 3456" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"></label>
+            <label style="grid-column:span 2;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">Expiry<input name="exp" autocomplete="cc-exp" value="{{ f.exp }}" onChange="{{ onField }}" placeholder="MM / YY" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"></label>
+            <label style="grid-column:span 2;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ink)">CVC<input name="cvc" inputmode="numeric" autocomplete="cc-csc" value="{{ f.cvc }}" onChange="{{ onField }}" placeholder="123" style="height:50px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;outline:none;border:1px solid var(--line);width:100%" style-focus="border-color:var(--pink);box-shadow:0 0 0 4px var(--pinkSoft)"></label>
+          </div>
+        </sc-if>
+        <button role="checkbox" aria-checked="{{ agreed }}" onClick="{{ toggleAgree }}" style="margin-top:18px;display:flex;align-items:flex-start;gap:12px;border:0;background:none;padding:0;color:var(--ink);cursor:pointer;text-align:left;font-size:14px;line-height:1.5">
+          <span style="flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:{{ agreeBg }};border:2px solid {{ agreeBd }};color:#fff;font-size:14px"><iconify-icon icon="{{ agreeIcon }}"></iconify-icon></span>
+          <span>I agree to the <a href="#terms">booking terms</a> and understand changes are free up to 24 hours before my slot.</span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:6px 0 8px">
+          <span data-check="" style="width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#1fc46b;color:#fff;font-size:46px;box-shadow:0 0 0 10px rgba(31,196,107,.15)"><iconify-icon icon="solar:check-read-linear"></iconify-icon></span>
+          <p style="margin:6px 0 0;font-size:16px;color:var(--mute);max-width:440px">Thanks {{ firstName }}. A confirmation has been sent to your email and mobile.</p>
+        </div>
+        <div style="margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:16px 18px;background:var(--card2);border-bottom:1px solid var(--line)"><span style="color:var(--mute);font-size:14px">Booking number</span><span style="font-weight:800;color:var(--pink);letter-spacing:.5px">{{ bookingRef }}</span></div>
+          <sc-for list="{{ summary }}" as="cr" hint-placeholder-count="6"><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15px"><span style="color:var(--mute)">{{ cr.k }}</span><span style="font-weight:600;text-align:right">{{ cr.v }}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:16px 18px"><span style="font-weight:700">Total paid</span><span style="font-weight:800">AED {{ total }}</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px">
+          <button style="height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--violet);color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:calendar-add-bold"></iconify-icon>Add to calendar</button>
+          <a href="https://maps.google.com/?q=Dubai+Bowling+Centre+Al+Quoz" target="_blank" rel="noopener" style="height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:map-arrow-right-bold"></iconify-icon>Get directions</a>
+          <button style="height:46px;padding:0 18px;border-radius:999px;border:0;background:#1fa855;color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px"><iconify-icon icon="mdi:whatsapp"></iconify-icon>WhatsApp DBC</button>
+        </div>
+      </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(20px,3vw,32px);border-top:1px solid var(--line);background:var(--card2)">
+        <button onClick="{{ back }}" style="height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;visibility:{{ backVis }}"><iconify-icon icon="solar:arrow-left-linear"></iconify-icon>{{ backLabel }}</button>
+        <div style="display:flex;align-items:center;gap:14px">
+          <sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;color:var(--pink)">{{ hint }}</span></sc-if>
+          <button onClick="{{ next }}" aria-disabled="{{ nextDis }}" style="height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:opacity .3s;opacity:{{ nextOp }};visibility:{{ nextVis }}">{{ nextLabel }}<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+        </div>
+      </div>
+    </div>
+
+    <aside style="flex:1 1 300px;position:sticky;top:96px;display:flex;flex-direction:column;gap:14px">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)">
+          <span style="flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--pinkSoft);color:var(--pink);font-size:22px"><iconify-icon icon="{{ expIcon }}"></iconify-icon></span>
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:16px">Your booking</span><span style="font-size:14px;color:var(--mute)">{{ expName }}</span></span>
+        </div>
+        <div style="padding:6px 20px">
+          <sc-for list="{{ summaryTop }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px"><iconify-icon icon="{{ r.icon }}" style="color:var(--mute);font-size:18px"></iconify-icon><span style="flex:1;color:var(--mute)">{{ r.k }}</span><span style="font-weight:600;text-align:right">{{ r.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px">
+          <sc-for list="{{ lineItems }}" as="li" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;gap:12px"><span>{{ li.k }}</span><span style="font-weight:600">AED {{ li.v }}</span></div></sc-for>
+          <sc-if value="{{ noItems }}" hint-placeholder-val="{{ true }}"><span style="color:var(--mute);font-size:14px">Choose a package to see your price.</span></sc-if>
+        </div>
+        <div style="padding:16px 20px;border-top:1px solid var(--line);background:var(--card2);display:flex;align-items:baseline;justify-content:space-between">
+          <span style="font-weight:700">Total</span>
+          <span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:34px;line-height:1;color:var(--pink)">AED {{ total }}</span><span style="font-size:12px;color:var(--mute)">Prices include VAT</span></span>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--mute)">
+        <span style="display:flex;align-items:center;gap:10px"><iconify-icon icon="solar:shield-check-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Secure, encrypted payment</span>
+        <span style="display:flex;align-items:center;gap:10px"><iconify-icon icon="solar:calendar-mark-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Free changes up to 24 hours before</span>
+        <span style="display:flex;align-items:center;gap:10px"><iconify-icon icon="solar:map-point-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Dubai Bowling Centre, Al Quoz</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</sc-if>
+
+<sc-if value="{{ isPage }}" hint-placeholder-val="{{ false }}">
+<section style="position:relative;overflow:hidden;padding:130px 0 80px">
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 85% 40%,rgba(255,42,116,.18),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(109,59,255,.14),transparent 70%)"></div>
+  <div style="position:relative;max-width:1320px;margin:0 auto;padding:0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+    <div style="flex:1 1 480px;min-width:0">
+      <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)">
+        <button onClick="{{ goHome }}" style="border:0;background:none;padding:0;color:var(--mute);cursor:pointer;font-size:14px" style-hover="color:var(--pink)">Home</button>
+        <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+        <span aria-current="page" style="color:var(--ink);font-weight:600">{{ page.title }}</span>
+      </nav>
+      <p style="margin:22px 0 0;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:16px;color:var(--pink)">{{ page.kicker }}</p>
+      <h1 style="margin:8px 0 0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(46px,6.2vw,96px);line-height:.88;text-transform:uppercase;text-wrap:balance">{{ page.headline }}</h1>
+      <p style="margin:22px 0 0;max-width:520px;color:var(--mute);font-size:18px;line-height:1.55;text-wrap:pretty">{{ page.intro }}</p>
+      <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
+        <button onClick="{{ page.book }}" style="height:52px;padding:0 26px;border-radius:999px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.3px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .2s;border:0;background:var(--pink);color:#fff;box-shadow:0 12px 30px -10px var(--pink)" style-hover="transform:translateY(-2px)">{{ page.cta }}<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+        <button onClick="{{ goHome }}" style="height:52px;padding:0 26px;border-radius:999px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.3px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .2s;border:1px solid var(--line);background:transparent;color:var(--ink)" style-hover="transform:translateY(-2px)">Back to home</button>
+      </div>
+    </div>
+    <div style="flex:1 1 360px;display:flex;justify-content:center;padding:20px 0">
+      <div style="position:relative;width:min(78vw,400px);height:min(110vw,480px);border-radius:26px;overflow:hidden;transform:skewX(-7deg);border:2px solid var(--pink);box-shadow:0 0 40px rgba(255,42,116,.45),inset 0 0 26px rgba(255,42,116,.3);background:#10102a">
+        <div style="position:absolute;inset:0 -40px;transform:skewX(7deg)"><image-slot id="{{ page.heroSlot }}" shape="rect" src="{{ page.img }}" placeholder="Page photo"></image-slot></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ page.hasIntro }}" hint-placeholder-val="{{ true }}">
+<section style="max-width:1320px;margin:0 auto;padding:20px 28px 100px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+  <div style="flex:1 1 380px;aspect-ratio:5/4;border-radius:26px;overflow:hidden;border:1px solid var(--line)"><image-slot id="{{ page.introSlot }}" shape="rect" src="{{ page.introImg }}" placeholder="Photo"></image-slot></div>
+  <div style="flex:1 1 420px;min-width:0">
+    <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">{{ page.introKicker }}</p>
+    <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">{{ page.introTitle }}</h2>
+    <sc-for list="{{ page.introParas }}" as="ip" hint-placeholder-count="2"><p style="margin:18px 0 0;color:var(--mute);font-size:17px;line-height:1.6;max-width:560px;text-wrap:pretty">{{ ip }}</p></sc-for>
+    <sc-if value="{{ page.hasChecks }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <sc-for list="{{ page.checks }}" as="ck" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px"><iconify-icon icon="solar:check-circle-bold" style="color:var(--pink);font-size:20px;flex:none"></iconify-icon>{{ ck }}</span></sc-for>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ page.hasFeatures }}" hint-placeholder-val="{{ true }}">
+<section style="max-width:1320px;margin:0 auto;padding:10px 28px 90px">
+  <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">{{ page.featKicker }}</p>
+  <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">{{ page.featTitle }}</h2>
+  <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
+    <sc-for list="{{ page.features }}" as="ft" hint-placeholder-count="4">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px">
+        <span style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--pinkSoft);color:var(--pink);font-size:26px"><iconify-icon icon="{{ ft.icon }}"></iconify-icon></span>
+        <h3 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.4px">{{ ft.title }}</h3>
+        <p style="margin:0;color:var(--mute);font-size:15px;line-height:1.55">{{ ft.text }}</p>
+        <sc-if value="{{ ft.hasBook }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ft.book }}" style="margin-top:auto;align-self:flex-start;height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:14px;cursor:pointer">Book</button></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ page.hasPackages }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 90px">
+  <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">Packages</p>
+  <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">{{ page.pkgTitle }}</h2>
+  <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+    <sc-for list="{{ page.packages }}" as="p" hint-placeholder-count="3">
+      <div style="position:relative;background:var(--card);border:2px solid {{ p.bd }};border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:16px">
+        <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-12px;right:18px;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:12px;letter-spacing:1.2px">Most popular</span></sc-if>
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:1px">{{ p.name }}</span>
+        <span style="display:flex;align-items:baseline;gap:6px"><span style="font-size:14px;color:var(--mute);font-weight:600">AED</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:52px;line-height:1;color:var(--pink)">{{ p.price }}</span><span style="font-size:14px;color:var(--mute)">per booking</span></span>
+        <span style="display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--mute)"><sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:8px"><iconify-icon icon="solar:check-circle-bold" style="color:var(--pink)"></iconify-icon>{{ f }}</span></sc-for></span>
+        <button onClick="{{ p.book }}" style="margin-top:6px;height:50px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:15px;cursor:pointer">Book {{ p.name }}</button>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:18px 0 0;font-size:14px;color:var(--mute)">Sample packages and prices — final details to be confirmed by DBC.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ page.hasSteps }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 100px">
+  <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">How it works</p>
+  <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">{{ page.stepsTitle }}</h2>
+  <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+    <sc-for list="{{ page.steps }}" as="st" hint-placeholder-count="4">
+      <div style="position:relative;padding:28px 24px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;gap:10px">
+        <span aria-hidden="true" style="position:absolute;right:14px;top:-6px;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--pink);opacity:.5">{{ st.n }}</span>
+        <h3 style="margin:56px 0 0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">{{ st.title }}</h3>
+        <p style="margin:0;color:var(--mute);font-size:15px;line-height:1.55">{{ st.text }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ page.hasGallery }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 90px">
+  <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">Gallery</p>
+  <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">{{ page.galTitle }}</h2>
+  <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px">
+    <sc-for list="{{ page.gallery }}" as="g" hint-placeholder-count="3">
+      <div style="aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid var(--line)"><image-slot id="{{ g.id }}" shape="rect" src="{{ g.src }}" placeholder="Drop a photo"></image-slot></div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ page.hasFaqs }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 100px;display:flex;flex-wrap:wrap;gap:48px">
+  <div style="flex:1 1 300px">
+    <p style="margin:0 0 12px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.6px;font-size:15px;color:var(--pink)">FAQs</p>
+    <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.2vw,60px);line-height:.95;text-transform:uppercase">Frequently asked questions</h2>
+    <p style="margin:16px 0 0;color:var(--mute);font-size:15px">Answers are draft copy awaiting confirmation from DBC.</p>
+  </div>
+  <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{ page.faqs }}" as="fq" hint-placeholder-count="4">
+      <div style="border-radius:18px;background:var(--card);border:1px solid {{ fq.bd }};transition:border-color .3s">
+        <button onClick="{{ fq.toggle }}" aria-expanded="{{ fq.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border:0;background:none;color:var(--ink);font-weight:700;font-size:17px;text-align:left;cursor:pointer">{{ fq.q }}<iconify-icon icon="{{ fq.icon }}" style="flex:none;font-size:22px;color:var(--pink)"></iconify-icon></button>
+        <sc-if value="{{ fq.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 22px 22px;color:var(--mute);font-size:15px;line-height:1.6">{{ fq.a }}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<section style="max-width:1320px;margin:0 auto;padding:0 28px 110px">
+  <div style="border-radius:30px;padding:clamp(32px,5vw,60px);background:linear-gradient(110deg,#ff2a74,#6d3bff);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:620px">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;font-style:italic;font-size:clamp(34px,4.4vw,60px);line-height:.95;text-transform:uppercase">{{ page.ctaTitle }}</h2>
+      <p style="margin:0;font-size:17px;line-height:1.5;color:#fff">{{ page.ctaText }}</p>
+    </div>
+    <button onClick="{{ page.book }}" style="height:52px;padding:0 26px;border-radius:999px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.3px;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .2s;border:0;background:#fff;color:#15132e" style-hover="transform:scale(1.04)">{{ page.cta }}<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ notBooking }}" hint-placeholder-val="{{ true }}">
+<footer style="border-top:1px solid var(--line);background:var(--bg2)">
+  <div style="max-width:1320px;margin:0 auto;padding:64px 28px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <img src="./assets/dbc-logo.png" alt="DBC — Dubai Bowling Center" style="display:block;height:72px;width:auto;border-radius:12px">
+      <p style="margin:0;color:var(--mute);font-size:15px;line-height:1.55;max-width:280px">Bowling, arcade, gaming, parties, food and unforgettable experiences — all under one roof in Dubai.</p>
+      <button onClick="{{ goBook }}" style="height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.2px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px">BOOK NOW<iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:15px"><p style="margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:14px">Experiences</p><sc-for list="{{ footExp }}" as="l" hint-placeholder-count="6"><a href="{{ l.href }}" onClick="{{ l.go }}" style="color:var(--mute);transition:color .2s" style-hover="color:var(--pink)">{{ l.label }}</a></sc-for></div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:15px"><p style="margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:14px">Quick links</p><sc-for list="{{ footQuick }}" as="l" hint-placeholder-count="6"><a href="{{ l.href }}" onClick="{{ l.go }}" style="color:var(--mute);transition:color .2s" style-hover="color:var(--pink)">{{ l.label }}</a></sc-for></div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:15px"><p style="margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:14px">VISIT US</p><span style="display:flex;gap:10px;color:var(--mute)"><iconify-icon icon="solar:map-point-bold" style="color:var(--pink);font-size:18px;flex:none"></iconify-icon><span>Al Quoz, Dubai<br><a href="https://maps.google.com/?q=Dubai+Bowling+Centre+Al+Quoz" target="_blank" rel="noopener" style="color:var(--pink);font-weight:600">Get directions</a></span></span><span style="display:flex;gap:10px;color:var(--mute)"><iconify-icon icon="solar:phone-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Phone to be confirmed</span><span style="display:flex;gap:10px;color:var(--mute)"><iconify-icon icon="solar:letter-bold" style="color:var(--pink);font-size:18px"></iconify-icon>Email to be confirmed</span><p style="margin:10px 0 0;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;font-size:14px">FOLLOW US</p><span style="color:var(--mute)">Social channels coming soon.</span></div>
+  </div>
+  <div style="max-width:1320px;margin:0 auto;padding:22px 28px 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)">
+    <span>© 2026 Dubai Bowling Centre. All rights reserved.</span>
+    <span style="display:flex;gap:20px"><a href="#top" style="color:var(--mute);transition:color .2s" style-hover="color:var(--pink)">Privacy Policy</a><a href="#top" style="color:var(--mute);transition:color .2s" style-hover="color:var(--pink)">Terms &amp; Conditions</a></span>
+  </div>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = {
+    theme: this.props.theme ?? 'dark',
+    step: 1, exp: null, date: null, time: null, pkg: null, extras: [], pay: 'card',
+    cal: { y: 2026, m: 11 },
+    f: { name: '', phone: '', email: '', guests: '4', notes: '', cardNo: '', exp: '', cvc: '' }, agreed: false,
+    view: 'home', menu: false, tried: false, q: { exp: 'Bowling', date: '', guests: '4' },
+    ref: 'DBC' + Math.floor(100000 + Math.random() * 899999)
+  };
+  heroRef = React.createRef();
+  panelRef = React.createRef();
+  expRef = React.createRef();
+  trackRef = React.createRef();
+  cardStep() { const t = this.trackRef.current, c = t && t.querySelector('[data-card]'); return c ? c.offsetWidth + 22 : 260; }
+  scrollToCard(i) { const t = this.trackRef.current; if (t) t.scrollTo({ left: i * this.cardStep(), behavior: 'smooth' }); }
+
+  componentDidMount() {
+    document.documentElement.setAttribute('data-theme', this.state.theme);
+    this.initMotion();
+  }
+  componentDidUpdate(pp, ps) {
+    if (pp.theme !== this.props.theme && this.props.theme) this.setTheme(this.props.theme);
+    if (ps.step !== this.state.step && window.gsap && this.motionOn()) {
+      gsap.fromTo(this.panelRef.current, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .55, ease: 'power3.out' });
+      if (this.state.step === 7) gsap.fromTo('[data-check]', { scale: 0, rotate: -40 }, { scale: 1, rotate: 0, duration: .8, ease: 'back.out(2)', delay: .1 });
+    }
+  }
+  componentWillUnmount() {
+    this.ctx && this.ctx.revert(); (this.ios || []).forEach(o => o.disconnect()); this.inited = false;
+    this.lenis && this.lenis.destroy();
+    this.raf && window.gsap && gsap.ticker.remove(this.raf);
+    this.onMove && window.removeEventListener('pointermove', this.onMove);
+  }
+  motionOn() {
+    return this.props.motion !== false && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    this.setState({ theme: t });
+  }
+  initMotion() {
+    if (this.inited) return; this.inited = true; this.ios = [];
+    const wait = () => new Promise(r => { const t = () => (window.gsap && window.ScrollTrigger) ? r() : setTimeout(t, 60); t(); });
+    wait().then(() => {
+      if (!this.motionOn()) return;
+      gsap.registerPlugin(ScrollTrigger);
+      if (window.Lenis) {
+        this.lenis = new Lenis({ lerp: .1 });
+        this.lenis.on('scroll', ScrollTrigger.update);
+        this.raf = t => this.lenis.raf(t * 1000);
+        gsap.ticker.add(this.raf);
+        gsap.ticker.lagSmoothing(0);
+      }
+      this.ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        tl.from('[data-w]', { yPercent: 115, duration: 1.1, stagger: .09 })
+          .from('[data-hero-fade]', { y: 26, opacity: 0, duration: .9, stagger: .1 }, '-=.7')
+          .from('header nav', { y: -30, opacity: 0, duration: .8 }, 0.1)
+          .from('[data-ghost]', { xPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0)
+          .from('[data-strip]', { y: 24, opacity: 0, duration: .7, stagger: .06, ease: 'power3.out' }, '-=.6');
+        const mq = document.querySelector('[data-marquee]');
+        if (mq) { const tw = gsap.to(mq, { xPercent: -50, duration: 60, ease: 'none', repeat: -1 }); mq.parentNode.addEventListener('mouseenter', () => tw.timeScale(0.15)); mq.parentNode.addEventListener('mouseleave', () => tw.timeScale(1)); }
+        const reveal = (sel, y) => document.querySelectorAll(sel).forEach((el, k) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * .9) return;
+          gsap.set(el, { y, opacity: 0 });
+          const io = new IntersectionObserver(([en]) => { if (!en.isIntersecting) return; io.disconnect(); gsap.to(el, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: sel === '[data-card]' ? (k % 6) * .08 : 0, clearProps: 'transform,opacity' }); }, { rootMargin: '0px 0px -10% 0px' });
+          io.observe(el); this.ios.push(io);
+        });
+        reveal('[data-card]', 80);
+        gsap.to('[data-ghost]', { xPercent: -14, ease: 'none', scrollTrigger: { trigger: this.heroRef.current, start: 'top top', end: 'bottom top', scrub: true } });
+      });
+      const spot = document.querySelector('[data-spot]');
+      const hero = this.heroRef.current;
+      if (spot && hero && window.matchMedia('(pointer:fine)').matches) {
+        const gx = gsap.quickTo('[data-ghost]', 'x', { duration: 1.2, ease: 'power3' }), xs = gsap.quickTo(spot, 'x', { duration: .6, ease: 'power3' }), ys = gsap.quickTo(spot, 'y', { duration: .6, ease: 'power3' });
+        this.onMove = e => {
+          const r = hero.getBoundingClientRect(), inside = e.clientY < r.bottom && e.clientY > r.top;
+          xs(e.clientX - r.left); ys(e.clientY - r.top);
+          if (inside) gx(((e.clientX / window.innerWidth) - .5) * -40);
+          gsap.to(spot, { opacity: inside ? 1 : 0, duration: .4 });
+        };
+        window.addEventListener('pointermove', this.onMove);
+      }
+      setTimeout(() => ScrollTrigger.refresh(), 600);
+    });
+  }
+  go(n) { this.setState({ step: n, tried: false }); }
+  toTop() { this.lenis ? this.lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0); }
+  openPage(id) { this.setState({ view: 'page', pageId: id, menu: false, faq: 0 }, () => this.toTop()); }
+  offerList() { return [
+    { tag: 'Tuesday', icon: 'solar:bolt-bold', title: '2-for-1 lane night', text: 'Book one game and get the second free on any lane.', when: 'Every Tuesday', exp: 'Bowling' },
+    { tag: 'Kids', icon: 'solar:smile-circle-bold', title: 'Kids bowl free', text: 'Under-12s bowl free with a paying adult.', when: 'Weekdays before 4 PM', exp: 'Bowling' },
+    { tag: 'Arcade', icon: 'solar:gamepad-bold', title: 'AED 50 bonus credit', text: 'Load AED 200 on a game card and get AED 50 extra.', when: 'All week', exp: 'Arcade / Gaming' },
+    { tag: 'Groups', icon: 'solar:users-group-rounded-bold', title: 'Free shoe rental', text: 'Groups of 10 or more get bowling shoes on us.', when: 'All week', exp: 'Corporate Event' }
+  ]; }
+  pageData(id) {
+    const S = 'https://dubai-bowling-center.vercel.app/images/';
+    const hero = k => S + 'pages/' + k + '-hero.jpg', gal = (k, n) => S + 'gallery/' + k + '-' + n + '.jpg', g4 = k => [1, 2, 3, 4].map(n => gal(k, n));
+    const P = {
+      bowling: { title: 'Bowling', kicker: 'Bowling at DBC', headline: 'Let the good times roll', exp: 'Bowling', img: hero('bowling'), cta: 'Book a lane',
+        intro: 'Experience bowling like never before at Dubai Bowling Centre. Bring your friends, challenge your family and enjoy an unforgettable time.',
+        introKicker: 'Welcome to the lanes', introTitle: 'Bowling made for good company', introImg: gal('bowling', 2),
+        introParas: ["Whether it's your first frame or you're chasing a perfect game, DBC is built for nights you'll talk about later. Grab your shoes, pick a lane and let the competition begin.", 'Book ahead online in a few simple steps, choose a package that suits your group and add food, drinks or a celebration on the way.'],
+        checks: ['Easy online lane booking', 'Shoe rental included in packages', 'Great for all ages and abilities', 'Food and drinks nearby'],
+        featKicker: 'Why bowl at DBC', featTitle: 'Bowling highlights',
+        features: [['solar:bowling-bold', 'Lanes for everyone', "Whether you're a casual bowler or competitive, there's a lane waiting for your group."], ['solar:users-group-rounded-bold', 'Made for groups', 'Bring friends, family or colleagues — packages are sized for small and larger groups.'], ['solar:music-note-2-bold', 'Great atmosphere', 'Lights, music and the sound of strikes make every game feel like a night out.'], ['solar:donut-bitten-bold', 'Food on hand', 'Refuel between frames with snacks, sharing platters and drinks.']],
+        stepsTitle: 'From booking to strike', steps: [['Book online', 'Choose your date, time and package in a few taps — no account needed.'], ['Check in', 'Arrive a little early, check in at the counter and collect your shoes.'], ['Bowl', 'Head to your lane, enter your names and take turns rolling for strikes.'], ['Celebrate', 'Crown the winner, grab food and drinks or keep the fun going in the arcade.']],
+        pkgTitle: 'Choose your game', packages: [['Strike Package', 150, ['1.5 hours bowling', 'Shoe rental', '2–6 players'], true, 'STRIKE'], ['Spare Package', 200, ['2 hours bowling', 'Shoe rental', '2–6 players'], false, 'SPARE'], ['Turkey Package', 250, ['2.5 hours bowling', 'Shoe rental', '2–6 players'], false, 'TURKEY']],
+        galTitle: 'On the lanes', gallery: g4('bowling'),
+        faqs: [['Do I need to book in advance?', 'Booking online is the best way to secure your preferred date and time. Walk-in availability depends on how busy the lanes are.'], ['Is shoe rental included?', 'Shoe rental is included in our bowling packages. Package details are shown before you confirm your booking.'], ['Can beginners and children bowl?', 'Absolutely. Bowling is easy to pick up and our team is happy to help first-timers get started.'], ['Can I add food and drinks to my booking?', 'Yes — you can add food and drink extras during online booking, or order at the venue.'], ['How many people can bowl on one lane?', 'Each package lists the number of players it suits. Larger groups can book multiple packages.']],
+        ctaTitle: 'Ready to bowl?', ctaText: 'Pick your date, choose a package and get your lane booked in minutes.' },
+      arcade: { title: 'Arcade', kicker: 'The DBC Arcade', headline: 'Games, lights & big wins', exp: 'Arcade / Gaming', img: hero('arcade'), cta: 'Book a visit',
+        intro: 'Step into a world of flashing lights, friendly rivalries and prizes worth playing for — fun for every age.',
+        introKicker: 'Play your way', introTitle: 'Something for every player', introImg: gal('arcade', 3),
+        introParas: ['The arcade is where quick games turn into long rivalries. Drop in between bowling frames or make it the main event.', "Whether you're chasing a high score or collecting tickets for a prize, there's always another round to play."], checks: [],
+        featKicker: 'Arcade highlights', featTitle: 'Why play here',
+        features: [['solar:gamepad-charge-bold', 'Classic & modern', 'A mix of game styles so everyone finds a favourite.'], ['solar:gift-bold', 'Play for prizes', 'Collect rewards as you play and choose your prize.'], ['solar:users-group-two-rounded-bold', 'Head-to-head', 'Two-player and group games built for friendly competition.'], ['solar:bolt-bold', 'Instant fun', 'No booking needed to drop in — just grab credit and play.']],
+        galTitle: 'Inside the arcade', gallery: g4('arcade'),
+        faqs: [['Do I need to book to play in the arcade?', "No booking is needed to drop in and play. Booking is recommended if you're combining the arcade with bowling or a party."], ['How do I pay for games?', 'Payment details for arcade credit will be confirmed here by the DBC team.'], ['Is the arcade suitable for young children?', 'Yes, there are games suited to younger players. Children should be supervised by an adult.'], ['Can arcade play be part of a party?', 'Yes — several birthday party packages include arcade credits for guests.']],
+        ctaTitle: 'Game on at the arcade', ctaText: 'Make it a full night out — book bowling or gaming and save time for the arcade.' },
+      gaming: { title: 'Gaming Zone', kicker: 'Gaming Zone', headline: 'Level up your game night', exp: 'Arcade / Gaming', img: hero('gaming-zone'), cta: 'Book a session',
+        intro: 'Squad up, sit down and play. The DBC Gaming Zone is built for marathon sessions and epic rivalries.',
+        introKicker: 'Press start', introTitle: 'Your next session starts here', introImg: gal('gaming', 1),
+        introParas: ['From casual pick-up-and-play to serious multiplayer battles, the Gaming Zone gives you the space to play together.', 'Book a session online, bring your crew and settle the score in person.'], checks: ['Comfortable gaming stations', 'Group seating', 'Snacks and drinks nearby'],
+        featKicker: 'Ways to play', featTitle: 'Gaming categories',
+        features: [['solar:gamepad-bold', 'Console gaming', 'Team up or go head-to-head on big screens.'], ['solar:users-group-rounded-bold', 'Multiplayer sessions', 'Group-friendly setups for squads and friends.'], ['solar:wheel-bold', 'Racing setups', 'Wheel-and-pedal style racing for speed fans.'], ['solar:cup-star-bold', 'Friendly tournaments', 'Bracket it out with your group and crown a champion.']],
+        galTitle: 'In the zone', gallery: g4('gaming'),
+        faqs: [['How do I book a gaming session?', 'Choose Arcade / Gaming in our online booking, then pick a date, time and pass.'], ['Which games and platforms are available?', 'The full games and platform list will be published here once confirmed by the DBC team.'], ['Is there an age requirement?', 'Age guidance for specific games will be confirmed by DBC. Younger players should be accompanied by an adult.'], ['Can we book the Gaming Zone for a group?', 'Yes — group passes are available in online booking, and larger groups can contact us.']],
+        ctaTitle: 'Ready, player one?', ctaText: 'Book your gaming session and bring the whole squad.' },
+      birthday: { title: 'Birthday Parties', kicker: 'Birthday parties', headline: 'Make their day unforgettable', exp: 'Birthday Party', img: hero('birthday-parties'), cta: 'Plan a party',
+        intro: 'Celebrate birthdays with bowling, games, food and unforgettable moments.',
+        introKicker: 'Celebrate at DBC', introTitle: "The party they'll talk about all year", introImg: gal('birthday', 2),
+        introParas: ["Skip the setup and clean-up. Bring the guests — we'll bring the lanes, the games and the celebration.", 'Choose a package, add cake and decorations, and leave the rest to our team on the day.'],
+        checks: ['Bowling time for your guests', 'Shoe rental', 'A host for your party', 'Reserved party table', 'Arcade credits (selected packages)', 'Optional cake & decorations'],
+        featKicker: 'Why DBC', featTitle: 'Why celebrate with us',
+        features: [['solar:bowling-bold', 'Bowling + games', 'Lanes and arcade fun keep every guest entertained.'], ['solar:hand-heart-bold', 'Stress-free hosting', 'Packages bundle the essentials so you can enjoy the day.'], ['solar:cake-bold', 'Cake & treats', 'Add a celebration cake and food for your guests.'], ['solar:users-group-rounded-bold', 'Any age', 'Parties for kids, teens and grown-ups alike.'], ['solar:confetti-bold', 'Decorations', 'Add balloons and table styling to set the scene.'], ['solar:camera-bold', 'Photo moments', 'Plenty of colour and lights for great party photos.']],
+        pkgTitle: 'Pick your party', packages: [['Party Starter', 450, ['2 hours bowling', 'Shoe rental', 'Party host', '6–10 guests']], ['Party Plus', 750, ['2.5 hours bowling', 'Arcade credits for every guest', 'Reserved party table', '10–16 guests'], true], ['Ultimate Party', '1,100', ['3 hours bowling', 'Private party area', 'Arcade credits for every guest', '16–24 guests']]],
+        galTitle: 'Party moments', gallery: g4('birthday'),
+        faqs: [['How far in advance should I book a party?', 'We recommend booking as early as possible, especially for weekends, to secure your preferred time.'], ['How many guests can I invite?', 'Each package lists a guest range. Choose the package that fits your group size when you book.'], ['Can I bring my own cake?', 'Our policy on outside food and cakes will be confirmed here by DBC. You can also add a celebration cake when booking.'], ['Are parties suitable for adults?', 'Yes — birthday packages work for all ages, from kids to grown-ups.'], ['Can I change my party details after booking?', 'Change and cancellation terms will be confirmed by DBC and shown before you book.']],
+        ctaTitle: 'Plan your party', ctaText: 'Choose a package, pick a date and add the extras — your celebration is a few taps away.' },
+      corporate: { title: 'Corporate Events', kicker: 'Corporate events', headline: 'Bring your team together', exp: 'Corporate Event', img: hero('corporate-events'), cta: 'Plan your event',
+        intro: 'Take your next corporate gathering beyond the boardroom with entertainment and team experiences.',
+        introKicker: 'Beyond the boardroom', introTitle: 'Team building that people actually enjoy', introImg: gal('corporate', 1),
+        introParas: ['Swap the conference room for the lanes. A friendly game breaks the ice, builds connection and gives your team something to talk about on Monday.', "From quick team socials to full company takeovers, we'll help you plan an event that fits your group and goals."], checks: [],
+        featKicker: 'Team building', featTitle: 'Experiences for every team',
+        features: [['solar:cup-star-bold', 'Bowling tournaments', 'Mixed teams, friendly brackets and a trophy moment at the end.'], ['solar:users-group-rounded-bold', 'Team socials', 'Relaxed games, food and drinks to reconnect after work.'], ['solar:confetti-bold', 'Celebrations', 'Mark milestones, product launches and year-end wins.'], ['solar:case-round-bold', 'Client entertainment', 'Host clients and partners somewhere memorable.']],
+        pkgTitle: 'Packages for teams', packages: [['Team Huddle', 900, ['2 hours bowling', 'Shoe rental', 'Dedicated host', '10–20 guests']], ['Team Rally', '1,500', ['3 hours bowling', 'Mini tournament format', 'Reserved lounge area', '20–40 guests'], true], ['Company Takeover', '2,500', ['4 hours exclusive lanes', 'Event coordinator', 'AV & branding options', '40–80 guests']]],
+        stepsTitle: 'How your event comes together', steps: [['Share your brief', 'Tell us your date, group size and the kind of event you have in mind.'], ['Pick a package', 'Choose a corporate package and add food, drinks and extras.'], ['We prepare', 'Our team gets the lanes and space ready for your group.'], ['Play & celebrate', 'Your team plays, competes and celebrates together.']],
+        galTitle: 'Teams at DBC', gallery: g4('corporate'),
+        faqs: [['What group sizes can you host?', 'Corporate packages are designed for a range of group sizes. For very large groups, please send an enquiry.'], ['Can we include food and drinks?', 'Yes — food and drink extras can be added online, and custom catering can be discussed for larger events.'], ['Do you offer invoicing for companies?', 'Corporate invoicing and payment terms will be confirmed by DBC.'], ['Can we hire the venue exclusively?', 'Exclusive-use options will be confirmed by DBC. Please send an enquiry with your requirements.']],
+        ctaTitle: 'Plan your event', ctaText: 'Pick a corporate package online or get in touch to tailor something for your team.' },
+      food: { title: 'Food & Drink', kicker: 'Food & drink', headline: 'Great food to complete the night', exp: 'Bowling', img: hero('food-drink'), cta: 'Book a lane',
+        intro: 'Refuel between frames with snacks, sharing plates and refreshing drinks.',
+        introKicker: 'Eat, drink, play', introTitle: 'Food that keeps the fun going', introImg: gal('food', 1),
+        introParas: ['Good games deserve good food. Grab something quick between turns or settle in with sharing plates for the whole group.', 'Our full menu will be published here once confirmed by the DBC team.'], checks: ['Soft drinks', 'Juices', 'Drinks packages for groups', 'Add to any booking'],
+        featKicker: 'On the menu', featTitle: 'Food categories',
+        features: [['solar:donut-bitten-bold', 'Snacks', 'Quick bites to enjoy between frames.'], ['solar:dish-bold', 'Sharing plates', 'Platters made for groups and parties.'], ['solar:cake-bold', 'Desserts', 'Something sweet to finish.'], ['solar:cup-hot-bold', 'Drinks', 'Soft drinks, juices and refreshments.']],
+        galTitle: 'Dining at DBC', gallery: g4('food'),
+        faqs: [['Can I add food to my booking?', 'Yes — food and drink extras can be added during online booking.'], ['Do you cater for dietary requirements?', "Dietary and allergen information will be published with the official menu. Please let us know about requirements in your booking's special requests."], ['Can I order food for a party?', 'Birthday and corporate packages can include food and drink extras for your group.']],
+        ctaTitle: 'Hungry for more?', ctaText: 'Add food and drinks when you book your lane or party.' },
+      offers: { title: 'Offers', kicker: 'Offers', headline: 'Deals worth playing for', exp: 'Bowling', img: gal('bowling', 1), cta: 'Book now', intro: 'Current deals across bowling, arcade and parties. Terms are shown when you book.', featKicker: 'This week', featTitle: 'Current offers', offers: true, ctaTitle: 'Grab a deal', ctaText: 'Pick an offer and book your visit in minutes.' },
+      events: { title: 'Events', kicker: 'Events', headline: "What's on at DBC", exp: 'Bowling', img: gal('corporate', 4), cta: 'Book now', intro: 'Event dates and details will be announced here by the DBC team.', galTitle: 'Recent moments', gallery: [gal('corporate', 4), gal('gaming', 3), gal('birthday', 4)], ctaTitle: 'See you there', ctaText: 'Book a lane, a party or a gaming session.' },
+      gallery: { title: 'Gallery', kicker: 'Gallery', headline: 'Inside DBC', exp: 'Bowling', img: gal('arcade', 1), cta: 'Book now', intro: 'Lanes, arcade, gaming, parties and food — a look around Dubai Bowling Centre.', galTitle: 'All photos', gallery: [].concat(g4('bowling'), g4('arcade'), g4('gaming'), g4('birthday'), g4('corporate'), g4('food')), ctaTitle: 'Make your own memories', ctaText: 'Book your visit and see it for yourself.' },
+      about: { title: 'About', kicker: 'About DBC', headline: 'All under one roof', exp: 'Bowling', img: gal('bowling', 3), cta: 'Book now', intro: 'Bowling, arcade, gaming, parties, food and unforgettable experiences — all under one roof in Dubai.',
+        introKicker: 'Visit us', introTitle: 'Find us in Al Quoz', introImg: gal('bowling', 4), introParas: ['Dubai Bowling Centre, Al Quoz, Dubai.', 'Phone and email details will be confirmed by the DBC team. Social channels coming soon.'], checks: [], ctaTitle: 'Come and play', ctaText: 'Book online in a few simple steps.' }
+    };
+    return P[id] || P.bowling;
+  }
+  openBooking(extra) { this.setState({ view: 'booking', menu: false, step: 1, tried: false, ...(extra || {}) }, () => this.toTop()); }
+  goHome(hash) { this.setState({ view: 'home', menu: false }, () => { const el = hash && document.querySelector(hash); if (el) { this.lenis ? this.lenis.scrollTo(el, { offset: -90 }) : window.scrollTo(0, el.offsetTop - 90); } else this.toTop(); }); }
+  scrollBook() { const el = document.getElementById('book'); this.lenis ? this.lenis.scrollTo(el, { offset: -90 }) : window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' }); }
+  valid() { const f = this.state.f; return { name: f.name.trim().length > 1, phone: f.phone.replace(/\D/g, '').length >= 9, email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email) }; }
+  canNext() {
+    const s = this.state;
+    return ({ 1: !!s.exp, 2: !!s.date && !!s.time, 3: !!s.pkg, 4: true, 5: (() => { const v = this.valid(); return v.name && v.phone && v.email; })(), 6: !!s.pay && s.agreed && (s.pay !== 'card' || (s.f.cardNo.replace(/\D/g, '').length >= 12 && s.f.exp.length >= 4 && s.f.cvc.length >= 3)), 7: true })[s.step];
+  }
+  renderVals() {
+    const s = this.state, P = 'var(--pink)', on = (c) => c ? 'var(--pinkSoft)' : 'var(--card2)', bd = (c) => c ? P : 'var(--line)';
+    const labels = ['Experience', 'Date & time', 'Package', 'Extras', 'Details', 'Payment', 'Confirmed'];
+    const subs = ['What would you like to book?', 'Pick a date, then choose an available time.', 'All packages include shoe rental.', 'Add food, drinks or a celebration to your visit.', 'We need a few details to confirm your booking.', 'Choose how you would like to pay.', 'You are all set. See you at the lanes!'];
+    const titles = ['Choose your experience', 'When are you visiting?', 'Choose your package', 'Make it extra special', 'Your details', 'Payment', 'Booking confirmed'];
+    const exps = [
+      { id: 'Bowling', icon: 'solar:bowling-bold', desc: 'Book your bowling lane.' },
+      { id: 'Birthday Party', icon: 'solar:cake-bold', desc: 'Plan a birthday celebration.' },
+      { id: 'Corporate Event', icon: 'solar:case-round-bold', desc: 'Create a team experience.' },
+      { id: 'Arcade / Gaming', icon: 'solar:gamepad-bold', desc: 'Book your gaming experience.' }
+    ];
+    const pk = [
+      { name: 'STRIKE', price: 150, feats: ['1.5 hours bowling', 'Shoe rental', '2–6 players'], popular: true },
+      { name: 'SPARE', price: 200, feats: ['2 hours bowling', 'Shoe rental', '2–6 players'] },
+      { name: 'TURKEY', price: 250, feats: ['2.5 hours bowling', 'Shoe rental', '4–10 players'] }
+    ];
+    const ex = [
+      { name: 'Food & snacks', price: 50, icon: 'solar:donut-bitten-bold' },
+      { name: 'Drinks package', price: 40, icon: 'solar:cup-hot-bold' },
+      { name: 'Birthday cake', price: 60, icon: 'solar:cake-bold' },
+      { name: 'Decorations', price: 75, icon: 'solar:confetti-bold' },
+      { name: 'Shoe upgrade', price: 20, icon: 'solar:sneaker-bold' },
+      { name: 'Party upgrade', price: 100, icon: 'solar:stars-bold' }
+    ];
+    const { y, m } = s.cal, first = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    const today = new Date(2026, 11, 4);
+    const days = [];
+    for (let i = 0; i < first; i++) days.push({ label: '', disabled: true, bg: 'transparent', fg: 'var(--mute)', bd: 'transparent', op: 0, pick: () => {} });
+    for (let d = 1; d <= dim; d++) {
+      const dt = new Date(y, m, d), past = dt < today, sel = s.date && s.date.getTime() === dt.getTime();
+      days.push({ label: d, disabled: past, op: past ? .3 : 1, bg: sel ? P : 'transparent', fg: sel ? '#fff' : 'var(--ink)', bd: sel ? P : 'transparent', pick: () => this.setState({ date: dt }) });
+    }
+    const pkgObj = pk.find(p => p.name === s.pkg);
+    const exSum = ex.filter(e => s.extras.includes(e.name)).reduce((a, e) => a + e.price, 0);
+    const total = (pkgObj ? pkgObj.price : 0) + exSum;
+    const fmtD = s.date ? s.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+    const idx = s.step - 1;
+    return {
+      heroRef: this.heroRef, panelRef: this.panelRef,
+      themeIcon: s.theme === 'dark' ? 'solar:sun-2-bold' : 'solar:moon-bold',
+      toggleTheme: () => this.setTheme(s.theme === 'dark' ? 'light' : 'dark'),
+      goBook: () => this.openBooking(),
+      goHome: () => this.goHome(), isHome: s.view === 'home', isBooking: s.view === 'booking', isPage: s.view === 'page',
+      homeFaqs: [['Do I need to book in advance?', 'Booking online is the best way to secure your preferred date and time. Walk-in availability depends on how busy the lanes are.'], ['Is shoe rental included?', 'Shoe rental is included in our bowling packages. Package details are shown before you confirm your booking.'], ['Can beginners and children bowl?', 'Absolutely. Bowling is easy to pick up and our team is happy to help first-timers get started.'], ['Can I add food and drinks to my booking?', 'Yes — you can add food and drink extras during online booking, or order at the venue.'], ['How many people can bowl on one lane?', 'Each package lists the number of players it suits. Larger groups can book multiple packages.']].map(([q, a], i) => { const o = (s.hfaq ?? 0) === i; return { q, a, open: o, rot: o ? '45deg' : '0deg', bd: o ? 'var(--pink)' : 'var(--line)', toggle: () => this.setState({ hfaq: o ? -1 : i }) }; }),
+      goOffers: () => this.openPage('offers'), goGallery: () => this.openPage('gallery'),
+      homeOffers: this.offerList().map(o => ({ ...o, book: () => this.openBooking({ exp: o.exp }) })),
+      page: (() => {
+        const id = s.pageId || 'bowling', d = this.pageData(id), book = () => this.openBooking({ exp: d.exp });
+        const features = d.offers ? this.offerList().map(o => ({ icon: o.icon, title: o.title, text: o.text + ' ' + o.when + '.', hasBook: true, book: () => this.openBooking({ exp: o.exp }) })) : (d.features || []).map(([icon, title, text]) => ({ icon, title, text, hasBook: false, book }));
+        const fo = s.faq ?? 0;
+        return { ...d, book, heroSlot: 'pg-' + id + '-hero', introSlot: 'pg-' + id + '-intro',
+          hasIntro: !!d.introTitle, introParas: d.introParas || [], checks: d.checks || [], hasChecks: !!(d.checks && d.checks.length),
+          hasFeatures: features.length > 0, features, featKicker: d.featKicker || '', featTitle: d.featTitle || '',
+          hasPackages: !!d.packages, pkgTitle: d.pkgTitle || '',
+          packages: (d.packages || []).map(([name, price, feats, popular, code]) => ({ name, price, feats, popular: !!popular, bd: popular ? 'var(--pink)' : 'var(--line)', book: () => this.openBooking({ exp: d.exp, ...(code ? { pkg: code } : {}) }) })),
+          hasSteps: !!d.steps, stepsTitle: d.stepsTitle || '', steps: (d.steps || []).map(([title, text], i) => ({ n: '0' + (i + 1), title, text })),
+          hasGallery: !!d.gallery, galTitle: d.galTitle || '', gallery: (d.gallery || []).map((src, i) => ({ id: 'pg-' + id + '-g' + i, src })),
+          hasFaqs: !!d.faqs, faqs: (d.faqs || []).map(([q, a], i) => ({ q, a, open: fo === i, bd: fo === i ? 'var(--pink)' : 'var(--line)', icon: fo === i ? 'solar:minus-circle-linear' : 'solar:add-circle-linear', toggle: () => this.setState({ faq: fo === i ? -1 : i }) })) };
+      })(),
+      footExp: [['Bowling', 'bowling'], ['Arcade', 'arcade'], ['Gaming Zone', 'gaming'], ['Birthday Parties', 'birthday'], ['Corporate', 'corporate'], ['Food & Drink', 'food']].map(([label, id]) => ({ label, href: '#' + id, go: (ev) => { ev.preventDefault(); this.openPage(id); } })),
+      footQuick: [['Book online', null], ['Offers', 'offers'], ['Events', 'events'], ['Gallery', 'gallery'], ['About', 'about'], ['Contact', 'about']].map(([label, id]) => ({ label, href: '#' + (id || 'book'), go: (ev) => { ev.preventDefault(); id ? this.openPage(id) : this.openBooking(); } })),
+      offers: Array.from({ length: 4 }).flatMap(() => [
+        { tag: 'Tuesday', icon: 'solar:bolt-bold', text: 'Lane night — 2 games for the price of 1' },
+        { tag: 'Kids', icon: 'solar:smile-circle-bold', text: 'Kids bowl free before 4 PM on weekdays' },
+        { tag: 'Arcade', icon: 'solar:gamepad-bold', text: 'Load AED 200, get AED 50 bonus credit' },
+        { tag: 'Parties', icon: 'solar:gift-bold', text: 'Birthday packages from AED 150' },
+        { tag: 'Groups', icon: 'solar:users-group-rounded-bold', text: 'Free shoe rental for 10+ guests' }
+      ]),
+      experiences: [
+        { num: '01', title: 'Bowling', desc: 'Challenge your friends and family.', icon: 'solar:bowling-bold', cta: 'BOOK A LANE', ex: 'Bowling', slot: 'exp-bowling', img: './assets/exp-bowling.jpg', ph: 'Pins & ball close-up' },
+        { num: '02', title: 'Arcade', desc: 'Games, rides and entertainment.', icon: 'solar:gamepad-charge-bold', cta: 'EXPLORE ARCADE', ex: 'Arcade / Gaming', slot: 'exp-arcade', img: './assets/exp-arcade.jpg', ph: 'Arcade floor' },
+        { num: '03', title: 'Birthday Parties', desc: 'Make their special day unforgettable.', icon: 'solar:gift-bold', cta: 'PLAN A PARTY', ex: 'Birthday Party', slot: 'exp-party', img: 'https://dubai-bowling-center.vercel.app/images/experiences/birthday-parties-placeholder.jpg', ph: 'Party table & balloons' },
+        { num: '04', title: 'Gaming Zone', desc: 'Level up your gaming experience.', icon: 'solar:gamepad-bold', cta: 'EXPLORE GAMING', ex: 'Arcade / Gaming', slot: 'exp-gaming', img: 'https://dubai-bowling-center.vercel.app/images/experiences/gaming-zone-placeholder.jpg', ph: 'Gaming stations' },
+        { num: '05', title: 'Corporate Events', desc: 'Team building made fun.', icon: 'solar:case-round-bold', cta: 'PLAN YOUR EVENT', ex: 'Corporate Event', slot: 'exp-corp', img: 'https://dubai-bowling-center.vercel.app/images/experiences/corporate-events-placeholder.jpg', ph: 'Team on the lanes' },
+        { num: '06', title: 'Food & Drink', desc: 'Great food to complete your experience.', icon: 'solar:donut-bitten-bold', cta: 'EXPLORE DINING', ex: 'Bowling', slot: 'exp-food', img: 'https://dubai-bowling-center.vercel.app/images/experiences/food-and-drink-placeholder.jpg', ph: 'Burgers & shakes' }
+      ].map((e, i) => ({ ...e, neon: i % 2 ? '#6d3bff' : '#ff2a74', glow: i % 2 ? 'rgba(109,59,255,.45)' : 'rgba(255,42,116,.45)', onBook: () => this.openPage(['bowling', 'arcade', 'birthday', 'gaming', 'corporate', 'food'][i]) })),
+      progress: `calc((100% - 40px) * ${idx / 6})`,
+      steps: labels.map((l, i) => {
+        const n = i + 1, done = n < s.step, cur = n === s.step, last = i === labels.length - 1;
+        return { label: l, mark: done ? '✓' : n, current: cur ? 'step' : 'false', bg: cur || done ? P : 'transparent', fg: cur || done ? '#fff' : 'var(--mute)', bd: cur || done ? P : 'var(--line)', lc: cur ? 'var(--ink)' : done ? 'var(--ink)' : 'var(--mute)', cursor: done && s.step < 7 ? 'pointer' : 'default', flex: last ? '0 0 auto' : '1 1 0', line: done ? P : 'var(--line)', lineDisp: last ? 'none' : 'block', go: () => done && s.step < 7 && this.go(n) };
+      }),
+      stepNum: s.step, stepKicker: labels[idx], stepLabel: labels[idx], stepTitle: titles[idx], stepSub: subs[idx], progressPct: Math.round(s.step / 7 * 100) + '%',
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7,
+      bookExps: exps.map(e => ({ title: e.id, icon: e.icon, desc: e.desc, on: s.exp === e.id, rb: s.exp === e.id ? P : 'var(--line)', rs: s.exp === e.id ? 1 : 0, bg: on(s.exp === e.id), bd: bd(s.exp === e.id), pick: () => this.setState({ exp: e.id }) })),
+      monthLabel: new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+      prevMonth: () => this.setState({ cal: m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 } }),
+      nextMonth: () => this.setState({ cal: m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 } }),
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days,
+      times: ['5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:30 PM', '9:30 PM'].map(t => ({ label: t, bg: s.time === t ? P : 'var(--card2)', fg: s.time === t ? '#fff' : 'var(--ink)', bd: s.time === t ? P : 'var(--line)', pick: () => this.setState({ time: t }) })),
+      packages: pk.map(p => ({ ...p, label: p.name.charAt(0) + p.name.slice(1).toLowerCase() + ' package', popular: !!p.popular, on: s.pkg === p.name, rb: s.pkg === p.name ? P : 'var(--line)', rs: s.pkg === p.name ? 1 : 0, bg: on(s.pkg === p.name), bd: bd(s.pkg === p.name), pick: () => this.setState({ pkg: p.name }) })),
+      extras: ex.map(e => { const c = s.extras.includes(e.name); return { ...e, on: c, bg: c ? 'var(--pinkSoft)' : 'transparent', bd: bd(c), cb: c ? P : 'transparent', cbd: c ? P : 'var(--line)', check: c ? 'solar:check-read-linear' : '', toggle: () => this.setState({ extras: c ? s.extras.filter(x => x !== e.name) : [...s.extras, e.name] }) }; }),
+      f: s.f,
+      onField: (e) => { const { name, value } = e.target; this.setState({ f: { ...this.state.f, [name]: value } }); },
+      payMethods: [['card', 'Credit or debit card', 'solar:card-bold', 'Visa, Mastercard and more'], ['apple', 'Apple Pay', 'mdi:apple', 'Fast checkout on supported devices'], ['venue', 'Pay at venue', 'solar:wallet-money-bold', 'Pay when you check in']].map(([k, l, i, sub]) => ({ label: l, icon: i, sub, on: s.pay === k, rb: s.pay === k ? P : 'var(--line)', rs: s.pay === k ? 1 : 0, bg: on(s.pay === k), bd: bd(s.pay === k), pick: () => this.setState({ pay: k }) })),
+      payIsCard: s.pay === 'card', agreed: !!s.agreed, toggleAgree: () => this.setState({ agreed: !s.agreed }), agreeBg: s.agreed ? P : 'transparent', agreeBd: s.agreed ? P : 'var(--line)', agreeIcon: s.agreed ? 'solar:check-read-linear' : '',
+      notBooking: s.view !== 'booking',
+      expIcon: (exps.find(e => e.id === s.exp) || { icon: 'solar:ticket-bold' }).icon, expName: s.exp || 'Choose an experience',
+      dateText: s.date ? s.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Select a date first',
+      summaryTop: [{ icon: 'solar:calendar-linear', k: 'Date', v: fmtD }, { icon: 'solar:clock-circle-linear', k: 'Time', v: s.time || '—' }, { icon: 'solar:users-group-rounded-linear', k: 'Guests', v: s.f.guests }],
+      lineItems: [].concat(pkgObj ? [{ k: pkgObj.name.charAt(0) + pkgObj.name.slice(1).toLowerCase() + ' package', v: pkgObj.price }] : [], ex.filter(e => s.extras.includes(e.name)).map(e => ({ k: e.name, v: e.price }))),
+      noItems: !pkgObj && !s.extras.length,
+      nextVis: s.step === 7 ? 'hidden' : 'visible',
+      firstName: (s.f.name || 'friend').split(' ')[0], bookingRef: s.ref,
+      back: () => s.step === 7 ? this.setState({ step: 1, exp: null, date: null, time: null, pkg: null, extras: [], agreed: false }) : this.go(Math.max(1, s.step - 1)),
+      backVis: s.step === 1 ? 'hidden' : 'visible', backLabel: s.step === 7 ? 'New booking' : 'Back',
+      next: () => { if (s.step >= 7) return; this.canNext() ? this.go(s.step + 1) : this.setState({ tried: true }); },
+      nextLabel: s.step === 6 ? (s.pay === 'venue' ? 'Confirm booking' : `Pay AED ${total}`) : s.step === 4 && !s.extras.length ? 'Skip' : 'Continue',
+      nextOp: this.canNext() && s.step < 7 ? 1 : .45, nextPe: 'auto', nextDis: !this.canNext() || s.step === 7,
+      showHint: s.tried && !this.canNext(),
+      hint: ({ 1: 'Pick an experience to continue.', 2: 'Choose a date and a time.', 3: 'Select a package to continue.', 5: 'Check the highlighted fields.', 6: s.agreed ? 'Complete your card details.' : 'Accept the booking terms to continue.' })[s.step] || '',
+      err: (() => { const v = this.valid(), t = s.tried && s.step === 5; return { name: t && !v.name, phone: t && !v.phone, email: t && !v.email }; })(),
+      bdr: (() => { const v = this.valid(), t = s.tried && s.step === 5; return { name: t && !v.name ? P : 'var(--line)', phone: t && !v.phone ? P : 'var(--line)', email: t && !v.email ? P : 'var(--line)' }; })(),
+      expRef: this.expRef, trackRef: this.trackRef,
+      prevExp: () => this.scrollToCard(Math.max(0, (s.expIdx || 0) - 1)),
+      nextExp: () => this.scrollToCard(Math.min(5, (s.expIdx || 0) + 1)),
+      onTrackScroll: (e) => { const t = e.currentTarget, max = t.scrollWidth - t.clientWidth; const i = max - t.scrollLeft < 4 ? 5 : Math.round(t.scrollLeft / this.cardStep()); if (i !== (this.state.expIdx || 0)) this.setState({ expIdx: Math.min(5, i) }); },
+      dots: [0, 1, 2, 3, 4, 5].map(i => { const on = i === (s.expIdx || 0); return { label: 'Go to experience ' + (i + 1), w: on ? '26px' : '8px', bg: on ? 'var(--pink)' : 'var(--line)', sh: on ? '0 0 10px var(--pink)' : 'none', go: () => this.scrollToCard(i) }; }),
+      menuOpen: s.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      navLinks: [['Bowling', 'bowling'], ['Arcade', 'arcade'], ['Gaming Zone', 'gaming'], ['Birthday Parties', 'birthday'], ['Corporate', 'corporate'], ['Food & Drink', 'food'], ['Offers', 'offers'], ['Events', 'events'], ['Gallery', 'gallery'], ['About', 'about']].map(([label, id]) => ({ label, href: '#' + id, go: (ev) => { ev.preventDefault(); this.openPage(id); } })),
+      strip: [['Bowling', 'Challenge your friends and family.', 'solar:bowling-bold'], ['Arcade', 'Games, rides and entertainment.', 'solar:gamepad-charge-bold'], ['Birthday Parties', 'Make their special day unforgettable.', 'solar:gift-bold'], ['Gaming Zone', 'Level up your gaming experience.', 'solar:gamepad-bold'], ['Corporate Events', 'Team building made fun.', 'solar:case-round-bold'], ['Food & Drink', 'Great food to complete your experience.', 'solar:donut-bitten-bold']].map(([title, desc, icon], i) => ({ title, desc, icon, go: (ev) => { ev.preventDefault(); this.openPage(['bowling', 'arcade', 'birthday', 'gaming', 'corporate', 'food'][i]); } })),
+      chips: [['Bowling', 'solar:bowling-bold'], ['Arcade', 'solar:gamepad-charge-bold'], ['Parties', 'solar:gift-bold'], ['Gaming', 'solar:gamepad-bold'], ['Corporate', 'solar:case-round-bold'], ['Food & Drink', 'solar:donut-bitten-bold']].map(([label, icon]) => ({ label, icon })),
+      q: s.q,
+      onQ: (e) => { const { name, value } = e.target; this.setState({ q: { ...this.state.q, [name]: value } }); },
+      quickSubmit: (e) => {
+        e.preventDefault();
+        const q = this.state.q, parts = q.date ? q.date.split('-').map(Number) : null, dt = parts ? new Date(parts[0], parts[1] - 1, parts[2]) : null;
+        this.setState({ exp: q.exp, date: dt, f: { ...this.state.f, guests: q.guests }, step: 2, tried: false, ...(dt ? { cal: { y: dt.getFullYear(), m: dt.getMonth() } } : {}) });
+        this.scrollBook();
+      },
+      summary: [
+        { k: 'Experience', v: s.exp || '—' }, { k: 'Date', v: fmtD }, { k: 'Time', v: s.time || '—' },
+        { k: 'Package', v: s.pkg ? `${s.pkg} · AED ${pkgObj.price}` : '—' },
+        { k: 'Extras', v: s.extras.length ? s.extras.join(', ') : '—' }, { k: 'Guests', v: s.f.guests }
+      ],
+      total
+    };
+  }
+}
+</script>
+</body>
+</html>

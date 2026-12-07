@@ -1,12 +1,104 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DBC — Design drafts</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Barlow:wght@400;600&display=swap">
-<style>body{margin:0;background:#0a0a18;color:#fff;font-family:Barlow,system-ui,sans-serif;padding:56px 24px}main{max-width:960px;margin:0 auto}h1{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(44px,7vw,84px);line-height:.9;margin:0 0 10px;text-transform:uppercase}p{color:#a9a8cc;margin:0 0 36px;font-size:17px}ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;background:#15153a;border:1px solid #2a2a5c;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}a:hover{border-color:#ff2a74;transform:translateY(-3px)}b{font-size:20px}span{color:#a9a8cc;font-size:15px}em{font-style:normal;color:#ff2a74;font-weight:600;font-size:13px}</style></head>
-<body><main><h1>Dubai Bowling Centre<br>Design drafts</h1><p>Select a version to review.</p>
-<ul>
-<li><a href="./v2/"><em>Locked design</em><b>v2 — Neon</b><span>Home, inner pages and booking flow</span></a></li>
-<li><a href="./v5-clarity/"><b>v5 — Clarity</b><span>Dark, usability-first home page</span></a></li>
-<li><a href="./v3-immersive/"><b>v3 — Immersive</b><span>Cinematic scroll-driven home page</span></a></li>
-<li><a href="./v4-kinetic/"><b>v4 — Kinetic</b><span>Bright, playful home page</span></a></li>
-<li><a href="./v1/"><b>v1 — First draft</b><span>Original redesign</span></a></li>
-</ul></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai Bowling Center – All Designs</title>
+<style>
+  :root{--bg:#0b0b14;--card:#15151f;--line:#2a2a3a;--ink:#fff;--mute:#a6a6b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 20px 80px}
+  header img{height:52px;border-radius:10px;display:block;margin-bottom:22px}
+  h1{margin:0;font-size:clamp(28px,4vw,40px)}
+  .lead{margin:10px 0 0;color:var(--mute);max-width:640px}
+  .legend{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .legend span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ff2a74;font-weight:800}
+  h2{margin:0;font-size:22px}
+  .sec-head p{margin:0;color:var(--mute);font-size:14px;flex-basis:100%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  a.card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+  a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:#8b8bb0}
+  a.card:focus-visible{outline:3px solid #8b8bb0;outline-offset:3px}
+  .swatches{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+  .swatches i{flex:1}
+  .title{font-weight:700;font-size:17px}
+  .desc{font-size:14px;color:var(--mute)}
+  .path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#c9c9e0;background:#0e0e18;border:1px solid var(--line);padding:5px 8px;border-radius:7px;align-self:flex-start}
+  .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#ff2a74}
+  footer{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="1-current-design/v3-original/assets/dbc-logo.png" alt="DBC – Dubai Bowling Center">
+    <h1>Dubai Bowling Center – All Designs</h1>
+    <p class="lead">Every design in one place, grouped into three folders. Click a card to open that design. Each design sits in its own folder with everything it needs, so you can copy, delete or publish any one of them on its own.</p>
+    <div class="legend"><span>1 · Current design</span><span>2 · Colour variants of the current design</span><span>3 · Earlier drafts</span></div>
+  </header>
+
+  <section aria-labelledby="s1">
+    <div class="sec-head"><span class="num">1</span><h2 id="s1">Current design</h2><p>Folder: <code>1-current-design/</code> · the latest working version with all recent changes.</p></div>
+    <div class="grid">
+      <a class="card" href="1-current-design/v3-original/index.html">
+        <span class="tag">Current</span>
+        <div class="swatches" aria-hidden="true"><i style="background:#0a0a18"></i><i style="background:#15153a"></i><i style="background:#ff2a74"></i><i style="background:#6d3bff"></i><i style="background:#22d3ee"></i></div>
+        <span class="title">v3 – Original (Pink &amp; Violet)</span>
+        <span class="desc">Neon pink and violet on deep navy. The main design all colour variants are based on.</span>
+        <span class="path">1-current-design/v3-original/</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="sec-head"><span class="num">2</span><h2 id="s2">Colour variants</h2><p>Folder: <code>2-colour-variants/</code> · the same v3 design with only the colours changed. Layout, content and booking are identical.</p></div>
+    <div class="grid">
+      <a class="card" href="2-colour-variants/a-midnight-electric/index.html">
+        <div class="swatches" aria-hidden="true"><i style="background:#050B24"></i><i style="background:#14265B"></i><i style="background:#2878FF"></i><i style="background:#7659E8"></i><i style="background:#F43F5E"></i></div>
+        <span class="title">A · Midnight Electric</span>
+        <span class="desc">Deep navy with electric blue and violet, orange highlights and red buttons.</span>
+        <span class="path">2-colour-variants/a-midnight-electric/</span>
+      </a>
+      <a class="card" href="2-colour-variants/b-black-neon/index.html">
+        <div class="swatches" aria-hidden="true"><i style="background:#050505"></i><i style="background:#252525"></i><i style="background:#00D9FF"></i><i style="background:#2878FF"></i></div>
+        <span class="title">B · Black Neon</span>
+        <span class="desc">Pure black with neon cyan as the main accent and blue-to-cyan buttons.</span>
+        <span class="path">2-colour-variants/b-black-neon/</span>
+      </a>
+      <a class="card" href="2-colour-variants/c-black-neon-blue/index.html">
+        <div class="swatches" aria-hidden="true"><i style="background:#050505"></i><i style="background:#252525"></i><i style="background:#2878FF"></i><i style="background:#00D9FF"></i></div>
+        <span class="title">C · Black Neon Blue</span>
+        <span class="desc">Pure black led by electric blue, with cyan only for small neon touches.</span>
+        <span class="path">2-colour-variants/c-black-neon-blue/</span>
+      </a>
+      <a class="card" href="2-colour-variants/d-black-aurora/index.html">
+        <div class="swatches" aria-hidden="true"><i style="background:#05040B"></i><i style="background:#1C1533"></i><i style="background:#8B5CF6"></i><i style="background:#4F46E5"></i><i style="background:#22D3EE"></i></div>
+        <span class="title">D · Black Aurora</span>
+        <span class="desc">Near-black with aurora purple and indigo, and small ice-cyan highlights.</span>
+        <span class="path">2-colour-variants/d-black-aurora/</span>
+      </a>
+      <a class="card" href="2-colour-variants/e-black-aurora-red/index.html">
+        <div class="swatches" aria-hidden="true"><i style="background:#05040B"></i><i style="background:#1C1533"></i><i style="background:#8B5CF6"></i><i style="background:#E11D48"></i><i style="background:#F43F5E"></i></div>
+        <span class="title">E · Black Aurora Red</span>
+        <span class="desc">Black Aurora mixed with crimson-rose red buttons, offers strip and 1 AED numbers.</span>
+        <span class="path">2-colour-variants/e-black-aurora-red/</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="sec-head"><span class="num">3</span><h2 id="s3">Earlier drafts</h2><p>Folder: <code>3-earlier-drafts/</code> · previous versions, kept for reference.</p></div>
+    <div class="grid">
+      <a class="card" href="3-earlier-drafts/v1-dbc-bowling/index.html"><span class="title">v1 · DBC Bowling</span><span class="desc">The first draft.</span><span class="path">3-earlier-drafts/v1-dbc-bowling/</span></a>
+      <a class="card" href="3-earlier-drafts/v2-dbc-bowling/index.html"><span class="title">v2 · DBC Bowling</span><span class="desc">The version v3 was built from.</span><span class="path">3-earlier-drafts/v2-dbc-bowling/</span></a>
+    </div>
+  </section>
+
+  <footer>Each folder works on its own: open its <code>index.html</code> in a browser, or upload the folder to GitHub Pages. An internet connection is needed for fonts and the page framework.</footer>
+</div>
+</body>
+</html>
